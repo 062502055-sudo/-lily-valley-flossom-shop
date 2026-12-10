@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami — Lily Valley Flossom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-dark: #3D5245;
+            --sage-main: #6B8E78;
+            --sage-light: #EBF1ED;
+            --cream-bg: #FAF9F6;
+            --white: #FFFFFF;
+            --text-dark: #26312A;
+            --text-muted: #5C6B61;
+            --shadow: 0 10px 30px rgba(61, 82, 69, 0.08);
+            --radius: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream-bg); color: var(--text-dark); line-height: 1.65; }
+        h1, h2, h3, .brand-logo { font-family: 'Cormorant Garamond', serif; }
+        header { background: rgba(255, 255, 255, 0.97); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--sage-light); }
+        .nav-container { max-width: 1140px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+        .brand-logo { font-size: 1.75rem; font-weight: 700; color: var(--sage-dark); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .brand-logo span { color: var(--sage-main); font-style: italic; }
+        nav ul { display: flex; list-style: none; gap: 0.45rem; flex-wrap: wrap; }
+        nav a { display: inline-block; text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.92rem; padding: 0.45rem 0.85rem; border-radius: 8px; transition: all 0.2s ease; }
+        nav a:hover, nav a.active { color: var(--sage-dark); background: var(--sage-light); }
+
+        .page-header { background: linear-gradient(135deg, var(--sage-light) 0%, #F4F7F5 100%); border-bottom: 1px solid #DCE6DF; padding: 3.5rem 1.5rem 2.75rem; text-align: center; }
+        .page-header span { display: inline-block; background: var(--white); color: var(--sage-dark); padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.9rem; }
+        .page-header h1 { font-size: 3rem; color: var(--sage-dark); margin-bottom: 0.75rem; }
+        .page-header p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+        .section-alt { background: var(--white); border-top: 1px solid var(--sage-light); border-bottom: 1px solid var(--sage-light); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+        .about-img { width: 100%; height: 390px; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); border: 4px solid var(--white); }
+
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+        .value-card { background: var(--white); padding: 1.65rem; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #EEF2EF; }
+        .value-card h3 { font-size: 1.5rem; color: var(--sage-dark); margin-bottom: 0.5rem; }
+        .value-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+        .video-box { background: var(--cream-bg); padding: 2rem; border-radius: 24px; border: 1px solid #DCE6DF; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 2rem; align-items: center; }
+        .video-box video { width: 100%; border-radius: 16px; box-shadow: var(--shadow); background: #1e2722; display: block; }
+
+        .section-title { text-align: center; margin-bottom: 2.25rem; }
+        .section-title span { color: var(--sage-main); font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+        .section-title h2 { font-size: 2.4rem; color: var(--sage-dark); margin-top: 0.3rem; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.65rem; border-radius: 50px; font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: 0.2s; }
+        .btn-primary { background: var(--sage-dark); color: var(--white); }
+        .btn-primary:hover { background: var(--sage-main); }
+
+        footer { background: var(--sage-dark); color: #DCE6DF; padding: 3rem 1.5rem 2rem; }
+        .footer-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .footer-links a { display: block; color: #DCE6DF; text-decoration: none; font-size: 0.9rem; margin-bottom: 0.35rem; }
+        .footer-bottom { max-width: 1140px; margin: 1.5rem auto 0; text-align: center; font-size: 0.85rem; color: #A8BDB0; }
+
+        @media (max-width: 900px) { .about-grid, .video-box, .values-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">🌿 Lily Valley <span>Flossom</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog Paket</a></li>
+                    <li><a href="tentang.html" class="active">Tentang Kami</a></li>
+                    <li><a href="artikel.html">Artikel</a></li>
+                    <li><a href="pemesanan.html">Pemesanan</a></li>
+                    <li><a href="kontak.html">Kontak & Ulasan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <span>Cerita & Komitmen Florist</span>
+        <h1>Tentang Lily Valley Flossom</h1>
+        <p>Hadir di Sukoharjo untuk membantu Anda menyampaikan rasa syukur, cinta, dan dukungan lewat rangkaian bunga segar asli.</p>
+    </section>
+
+    <section class="container">
+        <div class="about-grid">
+            <img src="asset/workshop-toko.jpg" alt="Workshop Lily Valley Flossom" class="about-img">
+            <div>
+                <span style="color: var(--sage-main); font-weight: 700; text-transform: uppercase; font-size: 0.85rem;">100% Bunga Segar Alami</span>
+                <h2 style="font-size: 2.3rem; color: var(--sage-dark); margin: 0.35rem 0 1rem;">Mengapa Memilih Rangkaian Kami?</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Lily Valley Flossom berfokus pada penjualan bunga segar potong (<em>fresh cut flowers</em>) yang dirangkai secara <em>made-by-order</em>. Kami memadukan palet warna alami seperti <em>sage green</em>, krem, dan pastel agar setiap buket tampil anggun dan berkesan.</p>
+                <ul style="margin-left: 1.25rem; color: var(--text-dark); margin-bottom: 1.5rem;">
+                    <li style="margin-bottom: 0.45rem;"><strong>Bunga Segar Pilihan:</strong> Stok bunga baru datang rutin dari kebun dataran tinggi.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Foto Sebelum Kirim:</strong> Admin mengirimkan foto hasil rangkaian sebelum kurir berangkat.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Gratis Kartu Ucapan & Vitamin Bunga:</strong> Menjaga kesegaran kelopak lebih lama di rumah penerima.</li>
+                </ul>
+                <a href="kontak.html" class="btn btn-primary">Lihat Ulasan Pelanggan Kami →</a>
+            </div>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>🌸 Kesegaran Terjamin</h3>
+                <p>Setiap tangkai melalui proses sortir kelopak dan perendaman nutrisi air sebelum dirangkai agar mekar sempurna saat tiba di tangan penerima.</p>
+            </div>
+            <div class="value-card">
+                <h3>🎀 Estetika Sage & Pastel</h3>
+                <p>Perpaduan kertas wrapping waterproof berkualitas dan pita satin yang disesuaikan dengan tema momen wisuda, pernikahan, maupun acara resmi.</p>
+            </div>
+            <div class="value-card">
+                <h3>🚚 Pengiriman Tepat Waktu</h3>
+                <p>Didukung kurir khusus florist untuk area Sukoharjo dan Solo agar struktur rangkaian tetap tegak dan aman selama perjalanan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO PROSES MERANGKAI -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <span>Di Balik Meja Kerja Florist</span>
+                <h2>Proses Merangkai & Pengemasan Buket</h2>
+            </div>
+            <div class="video-box">
+                <div>
+                    <h3 style="font-size: 1.95rem; color: var(--sage-dark); margin-bottom: 0.75rem;">Ketelitian di Setiap Tangkai & Lipatan Wrapping</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Setiap tangkai bunga dibersihkan daun bawahnya, dipotong miring agar menyerap air maksimal, lalu dibalut menggunakan kertas <em>cellophane waterproof</em> serta pita satin yang rapi.</p>
+                    <p style="color: var(--sage-dark); font-weight: 600;">Tekan tombol putar pada video di samping untuk melihat suasana meja kerja kami.</p>
+                </div>
+                <video controls poster="asset/workshop-toko.jpg">
+                    <source src="asset/video-tentang.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung pemutaran video.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <h3 style="font-size: 1.7rem; color: var(--white); margin-bottom: 0.4rem;">🌿 Lily Valley Flossom</h3>
+                <p style="font-size: 0.9rem; max-width: 340px;">Toko bunga segar pilihan untuk setiap momen spesial. Dirangkai dengan ketulusan dan estetika alami.</p>
+            </div>
+            <div class="footer-links">
+                <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Navigasi Halaman</strong>
+                <a href="index.html">Beranda</a>
+                <a href="katalog.html">Katalog Paket</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="artikel.html">Artikel Perawatan Bunga</a>
+                <a href="pemesanan.html">Form Pemesanan</a>
+                <a href="kontak.html">Kontak & Ulasan (★ 4.9)</a>
+            </div>
+            <div>
+                <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Kontak Resmi</strong>
+                <p style="font-size: 0.9rem;">WhatsApp: 0818-0479-0277</p>
+                <p style="font-size: 0.9rem;">Lokasi: Sukoharjo, Jawa Tengah</p>
+                <p style="font-size: 0.9rem;">Buka: Setiap Hari (08.00 – 20.00 WIB)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Lily Valley Flossom. Seluruh Hak Cipta Dilindungi.</div>
+    </footer>
+
+    <script>
+        // Otomatis menyesuaikan jika nama file di komputer memiliki ekstensi ganda (.jpg.jpg / .mp4.mp4)
+        document.querySelectorAll('img').forEach(function(img) {
+            img.onerror = function() {
+                if (!this.dataset.triedDouble) {
+                    this.dataset.triedDouble = "1";
+                    var src = this.getAttribute('src');
+                    if (src.endsWith('.jpg')) this.src = src + '.jpg';
+                    else if (src.endsWith('.jpeg')) this.src = src.replace('.jpeg', '.jpg.jpeg');
+                }
+            };
+        });
+        document.querySelectorAll('video source').forEach(function(source) {
+            var video = source.parentElement;
+            video.addEventListener('error', function() {
+                if (!video.dataset.triedDouble) {
+                    video.dataset.triedDouble = "1";
+                    var src = source.getAttribute('src');
+                    if (src.endsWith('.mp4')) {
+                        source.setAttribute('src', src + '.mp4');
+                        video.load();
+                    }
+                }
+            }, true);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel & Panduan Bunga Segar — Lily Valley Flossom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-dark: #3D5245;
+            --sage-main: #6B8E78;
+            --sage-soft: #9FB8A7;
+            --sage-light: #EBF1ED;
+            --cream-bg: #FAF9F6;
+            --white: #FFFFFF;
+            --text-dark: #26312A;
+            --text-muted: #5C6B61;
+            --gold: #E5A93C;
+            --shadow: 0 10px 30px rgba(61, 82, 69, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* NAVBAR */
+        header {
+            background: rgba(255, 255, 255, 0.97);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--sage-light);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--sage-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo span {
+            color: var(--sage-main);
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--sage-dark);
+            background-color: var(--sage-light);
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(135deg, var(--sage-light) 0%, #F4F7F5 100%);
+            border-bottom: 1px solid #DCE6DF;
+            padding: 3.5rem 1.5rem 2.75rem;
+            text-align: center;
+        }
+
+        .page-header span {
+            display: inline-block;
+            background: var(--white);
+            color: var(--sage-dark);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--sage-dark);
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 1.75rem;
+            font-size: 1rem;
+        }
+
+        /* FILTER & SEARCH BAR */
+        .filter-controls {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 460px;
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            border: 1.5px solid #D3E0D7;
+            background: var(--white);
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--sage-main);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            color: var(--sage-dark);
+            border: 1.5px solid #D3E0D7;
+            padding: 0.52rem 1.15rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--sage-dark);
+            color: var(--white);
+            border-color: var(--sage-dark);
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .section-alt {
+            background-color: var(--white);
+            border-top: 1px solid var(--sage-light);
+            border-bottom: 1px solid var(--sage-light);
+        }
+
+        /* FEATURED ARTICLE */
+        .featured-article {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #EEF2EF;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            margin-bottom: 3rem;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 100%;
+            min-height: 330px;
+            object-fit: cover;
+            background-color: var(--sage-light);
+            display: block;
+        }
+
+        .featured-body {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .meta-line {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cat-pill {
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+
+        .featured-body h2 {
+            font-size: 2.15rem;
+            color: var(--sage-dark);
+            line-height: 1.2;
+            margin-bottom: 0.85rem;
+        }
+
+        .featured-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ARTICLES GRID */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .article-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #EEF2EF;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .article-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: var(--sage-light);
+            display: block;
+        }
+
+        .article-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-body h3 {
+            font-size: 1.48rem;
+            color: var(--sage-dark);
+            line-height: 1.25;
+            margin-bottom: 0.6rem;
+        }
+
+        .article-excerpt {
+            color: var(--text-muted);
+            font-size: 0.89rem;
+            margin-bottom: 1.25rem;
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--sage-dark);
+            color: var(--white);
+            width: fit-content;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--sage-main);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--sage-dark);
+            border: 1.5px solid var(--sage-main);
+            width: 100%;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--sage-light);
+        }
+
+        /* DICTIONARY TABLE */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.25rem;
+        }
+
+        .section-title span {
+            color: var(--sage-main);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: 2.35rem;
+            color: var(--sage-dark);
+            margin-top: 0.3rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0.5rem auto 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--cream-bg);
+            border-radius: var(--radius);
+            border: 1px solid #DCE6DF;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+        }
+
+        th, td {
+            padding: 0.95rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #DCE6DF;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--sage-dark);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* MODAL POPUP ARTIKEL LENGKAP */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(38, 49, 42, 0.68);
+            z-index: 2000;
+            padding: 1.25rem;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            max-width: 740px;
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            margin: auto;
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            background-color: var(--sage-light);
+        }
+
+        .modal-content {
+            padding: 2rem 2.25rem;
+        }
+
+        .modal-content h2 {
+            font-size: 2.15rem;
+            color: var(--sage-dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body-text p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .modal-body-text h4 {
+            color: var(--sage-dark);
+            font-size: 1.05rem;
+            margin: 1.1rem 0 0.4rem;
+        }
+
+        .modal-body-text ul {
+            margin: 0 0 1rem 1.25rem;
+            color: var(--text-dark);
+            font-size: 0.93rem;
+        }
+
+        .modal-body-text li {
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-top: 1.25rem;
+            margin-top: 1.25rem;
+            border-top: 1px solid var(--sage-light);
+        }
+
+        /* CTA BANNER */
+        .cta-banner {
+            background: var(--sage-dark);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 2.75rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-banner h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .cta-banner p {
+            color: #DCE6DF;
+            max-width: 560px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--sage-dark);
+            color: #DCE6DF;
+            padding: 3rem 1.5rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-links a {
+            display: block;
+            color: #DCE6DF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1140px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #A8BDB0;
+        }
+
+        @media (max-width: 900px) {
+            .featured-article {
+                grid-template-columns: 1fr;
+            }
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .page-header h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-content {
+                padding: 1.5rem 1.25rem;
+            }
+            .cta-banner {
+                padding: 1.75rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">🌿 Lily Valley <span>Flossom</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog Paket</a></li>
+                    <li><a href="tentang.html">Tentang & Ulasan</a></li>
+                    <li><a href="artikel.html" class="active">Artikel</a></li>
+                    <li><a href="kontak.html">Kontak & Pesan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HEADER HALAMAN ARTIKEL -->
+    <section class="page-header">
+        <span>Jurnal & Panduan Florist</span>
+        <h1>Artikel Perawatan & Inspirasi Bunga Segar</h1>
+        <p>Kumpulan tips merawat bunga potong agar awet mekar, panduan memilih buket sesuai acara, makna warna bunga, hingga contoh kata-kata kartu ucapan yang menyentuh hati.</p>
+
+        <div class="filter-controls">
+            <input type="text" id="inputCariArtikel" class="search-box" placeholder="Cari topik artikel (misal: wisuda, mawar, ucapan, awet)..." onkeyup="filterArtikel()">
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" onclick="pilihKategoriArtikel('semua', this)">Semua Artikel (8)</button>
+                <button type="button" class="filter-btn" onclick="pilihKategoriArtikel('perawatan', this)">Perawatan Bunga</button>
+                <button type="button" class="filter-btn" onclick="pilihKategoriArtikel('panduan', this)">Panduan Hadiah</button>
+                <button type="button" class="filter-btn" onclick="pilihKategoriArtikel('makna', this)">Makna & Ucapan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAFTAR ARTIKEL UTAMA -->
+    <section class="container">
+
+        <!-- ARTIKEL PILIHAN UTAMA (FEATURED) -->
+        <div class="featured-article" data-cat="perawatan" data-title="7 cara merawat buket bunga segar agar awet mekar hingga 7 hari">
+            <img class="featured-img" src="asset/perawatan-buket.jpg" alt="Cara Merawat Buket Bunga Segar">
+            <div class="featured-body">
+                <div class="meta-line">
+                    <span class="cat-pill">🌟 Artikel Pilihan • Perawatan Bunga</span>
+                    <span>⏱️ 4 menit baca</span>
+                    <span>📅 1 Desember 2026</span>
+                </div>
+                <h2>7 Cara Merawat Buket Bunga Segar Agar Awet Mekar Hingga 7 Hari</h2>
+                <p>Menerima buket bunga potong segar tentu menyenangkan, namun tanpa penanganan yang tepat kelopaknya bisa cepat layu. Simak langkah praktis dari florist kami mulai dari memotong miring batang hingga takaran vitamin bunga di rumah.</p>
+                <button type="button" class="btn btn-primary" onclick="bukaArtikel(0)">Baca Selengkapnya →</button>
+            </div>
+        </div>
+
+        <!-- GRID 7 ARTIKEL LAINNYA (TOTAL 8 ARTIKEL LENGKAP) -->
+        <div class="articles-grid" id="gridArtikel">
+
+            <!-- ARTIKEL 2 -->
+            <article class="article-card" data-cat="panduan" data-title="panduan memilih hand bouquet wisuda dan sidang skripsi yang estetik">
+                <img class="article-img" src="asset/buket-wisuda-2.jpg" alt="Buket Wisuda">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Panduan Hadiah</span>
+                        <span>⏱️ 3 menit baca</span>
+                    </div>
+                    <h3>Panduan Memilih Hand Bouquet Wisuda & Sidang Skripsi</h3>
+                    <p class="article-excerpt">Bingung pilih bunga matahari, mawar, atau lily untuk sahabat yang baru lulus? Cek tips menyesuaikan warna buket dengan toga dan ukuran yang pas saat difoto.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(1)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+            <!-- ARTIKEL 3 -->
+            <article class="article-card" data-cat="makna" data-title="arti warna bunga mawar merah pink putih kuning dan peach">
+                <img class="article-img" src="asset/warna-mawar.jpg" alt="Arti Warna Mawar">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Makna & Ucapan</span>
+                        <span>⏱️ 4 menit baca</span>
+                    </div>
+                    <h3>Arti di Balik Warna Bunga Mawar: Jangan Sampai Salah Pilih!</h3>
+                    <p class="article-excerpt">Setiap warna mawar menyampaikan pesan berbeda—dari cinta romantis, rasa terima kasih untuk orang tua, hingga dukungan persahabatan yang tulus.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(2)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+            <!-- ARTIKEL 4 -->
+            <article class="article-card" data-cat="makna" data-title="25 inspirasi kalimat kartu ucapan untuk wisuda ulang tahun dan pembukaan toko">
+                <img class="article-img" src="asset/kartu-ucapan.jpg" alt="Kartu Ucapan Bunga">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Makna & Ucapan</span>
+                        <span>⏱️ 5 menit baca</span>
+                    </div>
+                    <h3>25 Inspirasi Kalimat Kartu Ucapan Wisuda, Ulang Tahun & Grand Opening</h3>
+                    <p class="article-excerpt">Sering kehabisan kata saat mengisi kolom kartu ucapan? Kumpulan kalimat singkat bahasa Indonesia & Inggris ini siap kamu salin langsung.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(3)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+            <!-- ARTIKEL 5 -->
+            <article class="article-card" data-cat="perawatan" data-title="cara merawat table flower dalam floral foam busa basah">
+                <img class="article-img" src="asset/floral-foam.jpg" alt="Perawatan Table Flower">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Perawatan Bunga</span>
+                        <span>⏱️ 3 menit baca</span>
+                    </div>
+                    <h3>Cara Merawat Table Flower dalam Floral Foam Agar Tidak Cepat Kering</h3>
+                    <p class="article-excerpt">Rangkaian meja dan keranjang rotan tidak perlu dipindah ke vas baru. Pelajari cara menyiram bagian tengah busa hijau dengan takaran air yang tepat.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(4)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+            <!-- ARTIKEL 6 -->
+            <article class="article-card" data-cat="panduan" data-title="perbedaan standing flower dan papan ucapan mana yang cocok untuk acara">
+                <img class="article-img" src="asset/standing-acara.jpg" alt="Standing Flower vs Papan Ucapan">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Panduan Hadiah</span>
+                        <span>⏱️ 4 menit baca</span>
+                    </div>
+                    <h3>Standing Flower vs Papan Ucapan: Mana yang Paling Tepat untuk Acara?</h3>
+                    <p class="article-excerpt">Mau kirim ucapan selamat grand opening kafe atau pernikahan di gedung? Kenali perbedaan penempatan indoor-outdoor dan kesan visual keduanya.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(5)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+            <!-- ARTIKEL 7 -->
+            <article class="article-card" data-cat="panduan" data-title="tips memilih bunga segar untuk menjenguk kerabat di rumah sakit">
+                <img class="article-img" src="asset/bunga-jenguk.jpg" alt="Bunga Menjenguk">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Panduan Hadiah</span>
+                        <span>⏱️ 3 menit baca</span>
+                    </div>
+                    <h3>Etika & Tips Memilih Rangkaian Bunga untuk Menjenguk Orang Sakit</h3>
+                    <p class="article-excerpt">Tidak semua bunga cocok diletakkan di kamar perawatan. Ketahui jenis bunga beraroma lembut dan wadah praktis yang ramah bagi pasien.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(6)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+            <!-- ARTIKEL 8 -->
+            <article class="article-card" data-cat="perawatan" data-title="cara mengeringkan bunga buket kenangan menjadi dried flower">
+                <img class="article-img" src="asset/perawatan-buket.jpg" alt="Mengeringkan Bunga Buket">
+                <div class="article-body">
+                    <div class="meta-line">
+                        <span class="cat-pill">Perawatan Bunga</span>
+                        <span>⏱️ 4 menit baca</span>
+                    </div>
+                    <h3>Cara Mengeringkan Buket Bunga Kenangan Menjadi Pajangan Awet Tahunan</h3>
+                    <p class="article-excerpt">Sayang membuang buket pemberian orang tersayang? Ikuti metode gantung terbalik agar bentuk kelopak tetap rapi sebagai dekorasi kamar.</p>
+                    <button type="button" class="btn btn-outline" onclick="bukaArtikel(7)">Baca Artikel Lengkap</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- KAMUS SINGKAT MAKNA BUNGA -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <span>Referensi Cepat</span>
+                <h2>Kamus Singkat Jenis Bunga & Kesan yang Disampaikan</h2>
+                <p>Gunakan panduan singkat ini saat berkonsultasi menentukan komposisi bunga segar pesanan Anda.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Bunga</th>
+                            <th>Makna & Simbol Utama</th>
+                            <th>Aroma & Karakter</th>
+                            <th>Momen Paling Cocok</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bunga Matahari (Sunflower)</strong></td>
+                            <td>Semangat baru, kebahagiaan, kesetiaan, dan masa depan cerah</td>
+                            <td>Cerah mencolok, tanpa aroma menyengat</td>
+                            <td>Wisuda, Sidang Skripsi, Ucapan Sukses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bunga Lily (Pink / Putih)</strong></td>
+                            <td>Ketulusan, kemurnian, keanggunan, dan penghormatan</td>
+                            <td>Harum lembut elegan, kelopak besar</td>
+                            <td>Anniversary, Hadiah Ibu, Grand Opening</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mawar Merah & Pastel</strong></td>
+                            <td>Cinta mendalam (merah), kelembutan & apresiasi (pink/peach)</td>
+                            <td>Klasik, romantis, mudah dipadukan</td>
+                            <td>Ulang Tahun, Lamaran, Hari Kasih Sayang</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Krisan & Pikok (Aster)</strong></td>
+                            <td>Persahabatan, ketulusan doa, dan keceriaan</td>
+                            <td>Kelopak rimbun, daya tahan sangat lama</td>
+                            <td>Table Flower, Menjenguk, Keranjang Rotan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="container">
+        <div class="cta-banner">
+            <div>
+                <h2>Sudah Menemukan Inspirasi Rangkaian yang Pas?</h2>
+                <p>Pilih langsung paket bunga segar favorit Anda di katalog atau konsultasikan kombinasi warna bersama admin florist kami.</p>
+            </div>
+            <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+                <a href="katalog.html" class="btn btn-outline" style="width: auto;">Buka Katalog Paket</a>
+                <a href="https://wa.me/6281804790277?text=Halo%20Lily%20Valley%20Flossom,%20saya%20habis%20baca%20artikel%20di%20website%20dan%20ingin%20konsultasi%20pesanan%20bunga." target="_blank" class="btn btn-primary" style="background: var(--sage-main);">Tanya Admin via WA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL BACA ARTIKEL LENGKAP -->
+    <div class="modal-overlay" id="modalArtikel" onclick="tutupModalLuar(event)">
+        <div class="modal-box">
+            <img id="modalImg" class="modal-header-img" src="" alt="Gambar Artikel">
+            <div class="modal-content">
+                <div class="meta-line" id="modalMeta"></div>
+                <h2 id="modalJudul"></h2>
+                <div class="modal-body-text" id="modalIsi"></div>
+                <div class="modal-footer">
+                    <a href="katalog.html" class="btn btn-primary">Lihat Paket Bunga Terkait →</a>
+                    <button type="button" class="btn btn-outline" style="width: auto;" onclick="tutupModal()">Tutup Artikel ✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <h3 style="font-size: 1.7rem; color: var(--white); margin-bottom: 0.4rem;">🌿 Lily Valley Flossom</h3>
+                <p style="font-size: 0.9rem; max-width: 340px;">Toko bunga segar pilihan untuk setiap momen spesial. Dirangkai dengan ketulusan dan estetika alami.</p>
+            </div>
+            <div class="footer-links">
+                <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Navigasi Halaman</strong>
+                <a href="index.html">Beranda</a>
+                <a href="katalog.html">Katalog Paket</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="artikel.html">Artikel Perawatan Bunga</a>
+                <a href="pemesanan.html">Form Pemesanan</a>
+                <a href="kontak.html">Kontak & Ulasan (★ 4.9)</a>
+            </div>
+            <div>
+                <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Kontak Resmi</strong>
+                <p style="font-size: 0.9rem;">WhatsApp: 0818-0479-0277</p>
+                <p style="font-size: 0.9rem;">Lokasi: Sukoharjo, Jawa Tengah</p>
+                <p style="font-size: 0.9rem;">Buka: Setiap Hari (08.00 – 20.00 WIB)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Lily Valley Flossom. Seluruh Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script>
+        var daftarArtikelLengkap = [
+            {
+                judul: "7 Cara Merawat Buket Bunga Segar Agar Awet Mekar Hingga 7 Hari",
+                kategori: "Perawatan Bunga",
+                waktu: "4 menit baca • 1 Desember 2026",
+                gambar: "asset/perawatan-buket.jpg",
+                isi: "<p>Bunga potong segar tetap membutuhkan asupan air dan nutrisi setelah dipetik agar kelopaknya tidak cepat mengering. Jika Anda baru saja menerima Hand Bouquet dari Lily Valley Flossom, lakukan langkah berikut setelah acara selesai:</p>" +
+                     "<h4>1. Lepas Kertas Wrapping Bagian Bawah</h4>" +
+                     "<p>Setelah sesi foto selesai, buka ikatan kertas pembungkus secara perlahan agar batang bunga bisa bernapas dan tidak lembap berlebihan.</p>" +
+                     "<h4>2. Potong Miring Ujung Batang (± 2 cm)</h4>" +
+                     "<p>Gunakan gunting tajam atau pisau bersih untuk memotong ujung batang membentuk sudut 45 derajat. Potongan miring memperluas bidang penyerapan air dan mencegah ujung batang menempel rata di dasar vas.</p>" +
+                     "<h4>3. Bersihkan Daun yang Terendam Air</h4>" +
+                     "<p>Buang daun-daun bagian bawah yang sekiranya akan terendam di dalam air vas karena daun yang membusuk akan memicu bakteri.</p>" +
+                     "<h4>4. Gunakan Air Bersih & Vitamin Bunga</h4>" +
+                     "<p>Isi vas bersih dengan air suhu ruang sekitar setengah tinggi vas, lalu larutkan bubuk vitamin bunga (flower food) yang disertakan dalam paket.</p>" +
+                     "<h4>5. Ganti Air Setiap 2 Hari Sekali</h4>" +
+                     "<p>Bilas vas dan ganti dengan air baru setiap dua hari sekali agar batang tetap segar dan air tidak berbau.</p>" +
+                     "<h4>6. Jauhkan dari Sinar Matahari Langsung & Kipas Angin</h4>" +
+                     "<p>Letakkan vas di sudut ruangan yang sejuk. Panas matahari langsung dan embusan AC/kipas angin mempercepat penguapan pada kelopak.</p>" +
+                     "<h4>7. Jauhkan dari Buah-Buahan Matang</h4>" +
+                     "<p>Buah matang seperti pisang dan apel melepaskan gas etilen alami yang membuat bunga potong lebih cepat layu.</p>"
+            },
+            {
+                judul: "Panduan Memilih Hand Bouquet Wisuda & Sidang Skripsi",
+                kategori: "Panduan Hadiah",
+                waktu: "3 menit baca • 28 November 2026",
+                gambar: "asset/buket-wisuda-2.jpg",
+                isi: "<p>Momen kelulusan adalah salah satu hari paling bersejarah dalam hidup seseorang. Agar buket bunga yang Anda berikan tampak selaras dengan pakaian wisuda dan tetap nyaman dibawa seharian, perhatikan tiga hal berikut:</p>" +
+                     "<ul>" +
+                     "<li><strong>Pilih Warna Bunga yang Kontras dengan Toga:</strong> Karena toga wisuda umumnya berwarna hitam atau gelap, bunga berwarna cerah seperti <em>Graduation Sun Bloom</em> (bunga matahari kuning) atau <em>Sweet Lily Bouquet</em> (pink lembut) akan terlihat sangat menonjol di kamera.</li>" +
+                     "<li><strong>Perhatikan Ukuran Buket:</strong> Ukuran medium dengan tinggi 45–50 cm adalah ukuran paling ideal. Cukup besar untuk tampil mewah saat difoto, namun tetap ringan digenggam saat berkeliling kampus.</li>" +
+                     "<li><strong>Gunakan Wrapping Tahan Air:</strong> Pastikan kertas pembungkus menggunakan bahan cellophane waterproof sehingga tetesan air dari pangkal batang tidak membasahi kebaya atau jas wisudawan.</li>" +
+                     "</ul>"
+            },
+            {
+                judul: "Arti di Balik Warna Bunga Mawar: Jangan Sampai Salah Pilih!",
+                kategori: "Makna & Ucapan",
+                waktu: "4 menit baca • 24 November 2026",
+                gambar: "asset/warna-mawar.jpg",
+                isi: "<p>Mawar merupakan bunga paling populer sepanjang masa, tetapi setiap warna kelopaknya menyimpan pesan emosional yang berbeda:</p>" +
+                     "<ul>" +
+                     "<li><strong>Mawar Merah (Classic Red Rose):</strong> Melambangkan cinta yang dalam, keromantisan, dan penghargaan tertinggi. Paling pas untuk pasangan di hari anniversary atau ulang tahun.</li>" +
+                     "<li><strong>Mawar Pink / Pastel:</strong> Melambangkan rasa terima kasih, kelembutan, kekaguman, dan kasih sayang tulus. Sangat cocok untuk hadiah ibu, sahabat perempuan, atau guru.</li>" +
+                     "<li><strong>Mawar Putih:</strong> Melambangkan ketulusan, awal baru yang suci, dan penghormatan. Sering dipakai pada rangkaian pernikahan maupun ucapan simpati.</li>" +
+                     "<li><strong>Mawar Peach / Oranye Lembut:</strong> Melambangkan antusiasme, rasa bangga atas pencapaian seseorang, dan kehangatan persahabatan.</li>" +
+                     "</ul>"
+            },
+            {
+                judul: "25 Inspirasi Kalimat Kartu Ucapan Wisuda, Ulang Tahun & Grand Opening",
+                kategori: "Makna & Ucapan",
+                waktu: "5 menit baca • 20 November 2026",
+                gambar: "asset/kartu-ucapan.jpg",
+                isi: "<p>Di Lily Valley Flossom, setiap pembelian paket sudah gratis kartu ucapan custom. Berikut beberapa contoh kalimat singkat yang bisa langsung Anda gunakan:</p>" +
+                     "<h4>Ucapan Wisuda & Sidang Skripsi</h4>" +
+                     "<ul>" +
+                     "<li>"Selamat atas gelar barunya! Semoga ilmu yang diraih membawa keberkahan dan kesuksesan di langkah berikutnya."</li>" +
+                     "<li>"Happy Graduation! Bangga sekali melihat perjuanganmu sampai di titik ini. Teruslah bersinar!"</li>" +
+                     "<li>"Satu bab telah selesai dengan indah. Selamat menyambut petualangan karier yang gemilang."</li>" +
+                     "</ul>" +
+                     "<h4>Ucapan Ulang Tahun & Anniversary</h4>" +
+                     "<ul>" +
+                     "<li>"Selamat ulang tahun! Semoga hari-harimu selalu dipenuhi kesehatan, kebahagiaan, dan hal-hal baik seperti mekarnya bunga ini."</li>" +
+                     "<li>"Terima kasih sudah menjadi bagian terindah dalam hidupku. Happy Anniversary!"</li>" +
+                     "</ul>" +
+                     "<h4>Ucapan Grand Opening Usaha</h4>" +
+                     "<ul>" +
+                     "<li>"Selamat & Sukses atas peresmian usahanya. Semoga laris manis, berkembang pesat, dan membawa banyak berkah."</li>" +
+                     "<li>"Congratulations on your Grand Opening! Wishing your new business endless growth and prosperity."</li>" +
+                     "</ul>"
+            },
+            {
+                judul: "Cara Merawat Table Flower dalam Floral Foam Agar Tidak Cepat Kering",
+                kategori: "Perawatan Bunga",
+                waktu: "3 menit baca • 15 November 2026",
+                gambar: "asset/floral-foam.jpg",
+                isi: "<p>Paket <em>Table Flower & Vas</em> maupun <em>Rustic Basket Flower</em> dirangkai di atas busa hijau khusus florist (floral foam) yang sudah direndam air dan vitamin bunga.</p>" +
+                     "<p>Anda tidak perlu mencabut bunga dari busa tersebut. Cukup tuangkan <strong>setengah gelas air bersih (± 100 ml) secara perlahan tepat ke bagian tengah busa</strong> setiap pagi atau dua hari sekali agar busa tetap lembap. Hindari menyiramkan air langsung ke kelopak bunga agar tidak menimbulkan bercak cokelat.</p>"
+            },
+            {
+                judul: "Standing Flower vs Papan Ucapan: Mana yang Paling Tepat untuk Acara?",
+                kategori: "Panduan Hadiah",
+                waktu: "4 menit baca • 10 November 2026",
+                gambar: "asset/standing-acara.jpg",
+                isi: "<p>Keduanya sama-sama menjadi bentuk apresiasi formal untuk pernikahan, pelantikan, maupun pembukaan toko baru, namun penempatannya berbeda:</p>" +
+                     "<ul>" +
+                     "<li><strong>Pilih Standing Flower Jika:</strong> Acara diadakan di dalam ruangan (ballroom hotel, gedung pertemuan, restoran, atau area teras kafe). Standing flower bertumpu pada rangka besi ramping sehingga tampak mewah, modern, dan tidak memakan banyak tempat.</li>" +
+                     "<li><strong>Pilih Papan Ucapan Jika:</strong> Acara berlangsung di area terbuka atau halaman depan ruko/gedung. Ukuran papan 200 × 125 cm membuat nama pengirim dan ucapan selamat terbaca jelas dari kejauhan oleh tamu yang melintas.</li>" +
+                     "</ul>"
+            },
+            {
+                judul: "Etika & Tips Memilih Rangkaian Bunga untuk Menjenguk Orang Sakit",
+                kategori: "Panduan Hadiah",
+                waktu: "3 menit baca • 5 November 2026",
+                gambar: "asset/bunga-jenguk.jpg",
+                isi: "<p>Mengirimkan bunga segar untuk kerabat yang sedang dalam masa pemulihan terbukti membantu menaikkan suasana hati. Namun, perhatikan tiga hal ini sebelum memesan:</p>" +
+                     "<ul>" +
+                     "<li><strong>Pilih yang Sudah Dilengkapi Vas / Keranjang:</strong> Keluarga pasien di rumah sakit sering kali tidak memiliki vas cadangan. Paket seperti <em>Rustic Basket Flower</em> atau <em>Pastel Bloom Garden</em> sudah siap letak di meja nakas tanpa repot.</li>" +
+                     "<li><strong>Hindari Aroma Terlalu Tajam:</strong> Pilih bunga beraroma lembut seperti krisan, mawar pastel, atau anyelir agar tidak memicu pusing atau alergi di ruang ber-AC.</li>" +
+                     "<li><strong>Gunakan Warna Hangat & Menenangkan:</strong> Nuansa kuning lembut, peach, putih, dan hijau daun memberi kesan segar serta optimis.</li>" +
+                     "</ul>"
+            },
+            {
+                judul: "Cara Mengeringkan Buket Bunga Kenangan Menjadi Pajangan Awet Tahunan",
+                kategori: "Perawatan Bunga",
+                waktu: "4 menit baca • 1 November 2026",
+                gambar: "asset/perawatan-buket.jpg",
+                isi: "<p>Bunga mawar, baby breath, krisan, dan daun eucalyptus sangat bagus jika dikeringkan menjadi <em>dried flower</em>. Caranya sangat mudah:</p>" +
+                     "<ol style='margin-left:1.25rem; margin-bottom:1rem;'>" +
+                     "<li>Keluarkan bunga dari vas sebelum kelopaknya mulai rontok, lalu keringkan batang bagian bawah dengan tisu.</li>" +
+                     "<li>Ikat pangkal batang menjadi beberapa ikat kecil menggunakan karet gelang atau tali rami.</li>" +
+                     "<li>Gantung ikatan bunga secara <strong>terbalik (kepala bunga di bawah)</strong> di tempat yang kering, teduh, dan memiliki sirkulasi udara baik selama 2–3 minggu.</li>" +
+                     "<li>Posisi terbalik menjaga tangkai tetap lurus dan mencegah kelopak menunduk layu saat mengering.</li>" +
+                     "</ol>"
+            }
+        ];
+
+        var kategoriAktif = "semua";
+
+        function pilihKategoriArtikel(kategori, tombol) {
+            kategoriAktif = kategori;
+            var semuaBtn = document.querySelectorAll(".filter-btn");
+            for (var i = 0; i < semuaBtn.length; i++) {
+                semuaBtn[i].classList.remove("active");
+            }
+            tombol.classList.add("active");
+            filterArtikel();
+        }
+
+        function filterArtikel() {
+            var kataKunci = document.getElementById("inputCariArtikel").value.toLowerCase().trim();
+            var featured = document.querySelector(".featured-article");
+            var kartu = document.querySelectorAll(".article-card");
+
+            var cocokFeatured = (kategoriAktif === "semua" || featured.getAttribute("data-cat") === kategoriAktif) &&
+                                (featured.getAttribute("data-title").indexOf(kataKunci) !== -1);
+            featured.style.display = cocokFeatured ? "grid" : "none";
+
+            for (var i = 0; i < kartu.length; i++) {
+                var kat = kartu[i].getAttribute("data-cat");
+                var judul = kartu[i].getAttribute("data-title");
+                var cocok = (kategoriAktif === "semua" || kat === kategoriAktif) && (judul.indexOf(kataKunci) !== -1);
+                kartu[i].style.display = cocok ? "flex" : "none";
+            }
+        }
+
+        function bukaArtikel(indeks) {
+            var data = daftarArtikelLengkap[indeks];
+            document.getElementById("modalImg").src = data.gambar;
+            document.getElementById("modalMeta").innerHTML = '<span class="cat-pill">' + data.kategori + '</span><span>' + data.waktu + '</span>';
+            document.getElementById("modalJudul").innerText = data.judul;
+            document.getElementById("modalIsi").innerHTML = data.isi;
+            document.getElementById("modalArtikel").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function tutupModal() {
+            document.getElementById("modalArtikel").classList.remove("open");
+            document.body.style.overflow = "auto";
+        }
+
+        function tutupModalLuar(event) {
+            if (event.target.id === "modalArtikel") {
+                tutupModal();
+            }
+        }
+    </script>
+
+
+    <script>
+        // Otomatis menyesuaikan jika nama file di komputer memiliki ekstensi ganda (.jpg.jpg / .mp4.mp4)
+        document.querySelectorAll('img').forEach(function(img) {
+            img.onerror = function() {
+                if (!this.dataset.triedDouble) {
+                    this.dataset.triedDouble = "1";
+                    var src = this.getAttribute('src');
+                    if (src.endsWith('.jpg')) this.src = src + '.jpg';
+                    else if (src.endsWith('.jpeg')) this.src = src.replace('.jpeg', '.jpg.jpeg');
+                }
+            };
+        });
+        document.querySelectorAll('video source').forEach(function(source) {
+            var video = source.parentElement;
+            video.addEventListener('error', function() {
+                if (!video.dataset.triedDouble) {
+                    video.dataset.triedDouble = "1";
+                    var src = source.getAttribute('src');
+                    if (src.endsWith('.mp4')) {
+                        source.setAttribute('src', src + '.mp4');
+                        video.load();
+                    }
+                }
+            }, true);
+        });
+    </script>
+</body>
+</html>

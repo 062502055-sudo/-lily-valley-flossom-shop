@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Paket Bunga — Lily Valley Flossom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-dark: #3D5245;
+            --sage-main: #6B8E78;
+            --sage-soft: #9FB8A7;
+            --sage-light: #EBF1ED;
+            --cream-bg: #FAF9F6;
+            --white: #FFFFFF;
+            --text-dark: #26312A;
+            --text-muted: #5C6B61;
+            --gold: #E5A93C;
+            --shadow: 0 10px 30px rgba(61, 82, 69, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* NAVBAR */
+        header {
+            background: rgba(255, 255, 255, 0.97);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--sage-light);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--sage-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo span {
+            color: var(--sage-main);
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--sage-dark);
+            background-color: var(--sage-light);
+        }
+
+        /* PAGE BANNER */
+        .page-header {
+            background: linear-gradient(135deg, var(--sage-light) 0%, #F4F7F5 100%);
+            border-bottom: 1px solid #DCE6DF;
+            padding: 3.5rem 1.5rem 2.75rem;
+            text-align: center;
+        }
+
+        .page-header span {
+            display: inline-block;
+            background: var(--white);
+            color: var(--sage-dark);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--sage-dark);
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto 1.75rem;
+            font-size: 1rem;
+        }
+
+        /* FILTER TABS */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            color: var(--sage-dark);
+            border: 1.5px solid #D3E0D7;
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--sage-dark);
+            color: var(--white);
+            border-color: var(--sage-dark);
+        }
+
+        /* CONTAINER & SECTIONS */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .section-alt {
+            background-color: var(--white);
+            border-top: 1px solid var(--sage-light);
+            border-bottom: 1px solid var(--sage-light);
+        }
+
+        .category-block {
+            margin-bottom: 4rem;
+        }
+
+        .category-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 2px solid var(--sage-light);
+        }
+
+        .category-head h2 {
+            font-size: 2.2rem;
+            color: var(--sage-dark);
+        }
+
+        .category-head p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        .bonus-pill {
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            padding: 0.4rem 0.95rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* 3-COLUMN GRID */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #EEF2EF;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-img-wrap {
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: var(--sage-light);
+            display: block;
+        }
+
+        .badge-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(61, 82, 69, 0.92);
+            color: var(--white);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            margin-bottom: 0.65rem;
+            width: fit-content;
+        }
+
+        .card h3 {
+            font-size: 1.55rem;
+            color: var(--sage-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .spec-list {
+            list-style: none;
+            background: var(--cream-bg);
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+            font-size: 0.84rem;
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .spec-list li {
+            margin-bottom: 0.35rem;
+        }
+
+        .spec-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: var(--sage-dark);
+            font-size: 1.25rem;
+        }
+
+        .size-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.82rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--sage-dark);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(61, 82, 69, 0.18);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--sage-main);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--sage-dark);
+            border: 1.5px solid var(--sage-main);
+            width: auto;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--sage-light);
+        }
+
+        /* SECTION HEADERS */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title span {
+            color: var(--sage-main);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: 2.4rem;
+            color: var(--sage-dark);
+            margin-top: 0.3rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* ADD-ONS GRID */
+        .addon-card {
+            background: var(--cream-bg);
+            border: 1px solid #E3EBE6;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .addon-icon {
+            font-size: 1.9rem;
+            background: var(--white);
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        /* COMPARISON TABLE */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #EEF2EF;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid #EEF2EF;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: var(--sage-dark);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid #EEF2EF;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-item h4 {
+            color: var(--sage-dark);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* CTA BANNER */
+        .cta-banner {
+            background: var(--sage-dark);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 2.75rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-banner h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .cta-banner p {
+            color: #DCE6DF;
+            max-width: 560px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--sage-dark);
+            color: #DCE6DF;
+            padding: 3rem 1.5rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-links a {
+            display: block;
+            color: #DCE6DF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1140px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #A8BDB0;
+        }
+
+        @media (max-width: 900px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .cta-banner {
+                padding: 1.75rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">🌿 Lily Valley <span>Flossom</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="katalog.html" class="active">Katalog Paket</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="artikel.html">Artikel</a></li>
+                    <li><a href="pemesanan.html">Pemesanan</a></li>
+                    <li><a href="kontak.html">Kontak & Ulasan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HEADER KATALOG & FILTER -->
+    <section class="page-header">
+        <span>Katalog Resmi Lily Valley Flossom</span>
+        <h1>Pilihan Paket Bunga Segar</h1>
+        <p>Seluruh rangkaian menggunakan bunga segar pilihan hari itu juga. Harga transparan tanpa biaya tersembunyi, lengkap dengan kartu ucapan dan pengemasan standar florist.</p>
+
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" onclick="filterKategori('semua', this)">Semua Paket (9)</button>
+            <button type="button" class="filter-btn" onclick="filterKategori('bouquet', this)">Hand Bouquet</button>
+            <button type="button" class="filter-btn" onclick="filterKategori('table', this)">Table Flower & Vas</button>
+            <button type="button" class="filter-btn" onclick="filterKategori('standing', this)">Standing & Papan Ucapan</button>
+        </div>
+    </section>
+
+    <!-- DAFTAR PAKET PRODUK -->
+    <section class="container">
+
+        <!-- KATEGORI 1: HAND BOUQUET -->
+        <div class="category-block" data-category="bouquet">
+            <div class="category-head">
+                <div>
+                    <h2>1. Paket Hand Bouquet</h2>
+                    <p>Buket tangan segar untuk momen wisuda, ulang tahun, sidang skripsi, maupun anniversary.</p>
+                </div>
+                <span class="bonus-pill">🎁 Gratis Kartu Ucapan Custom</span>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge-top">🔥 Terlaris Wisuda</span>
+                        <img class="card-img" src="asset/buket-wisuda.jpg" alt="Graduation Sun Bloom">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Hand Bouquet • Medium</span>
+                        <h3>Graduation Sun Bloom</h3>
+                        <p>Perpaduan bunga matahari segar cerah, baby breath putih, dan daun eucalyptus dengan wrapping hitam-cokelat.</p>
+                        <ul class="spec-list">
+                            <li>🌸 Isi: 3 Bunga Matahari + Baby Breath & Eucalyptus</li>
+                            <li>🎀 Wrapping: Cellophane Waterproof 2 Lapis</li>
+                            <li>📏 Tinggi Buket: ± 45–50 cm</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 185.000</span>
+                            <span class="size-note">Siap Same-Day</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Graduation Sun Bloom', 'Rp 185.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge-top">❤️ Favorit Anniversary</span>
+                        <img class="card-img" src="asset/mawar-merah.jpg" alt="Classic Red Rose">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Hand Bouquet • Medium</span>
+                        <h3>Classic Red Rose</h3>
+                        <p>Rangkaian mawar merah segar beraroma lembut dengan balutan wrapping maroon-hitam dan pita satin elegan.</p>
+                        <ul class="spec-list">
+                            <li>🌸 Isi: 10 Tangkai Mawar Merah Segar + Daun Pengisi</li>
+                            <li>🎀 Wrapping: Korean Matte Wrap + Pita Satin</li>
+                            <li>📏 Tinggi Buket: ± 45 cm</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 210.000</span>
+                            <span class="size-note">Siap Same-Day</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Classic Red Rose', 'Rp 210.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge-top">✨ Signature Toko</span>
+                        <img class="card-img" src="asset/buket-lily.jpg" alt="Sweet Lily Bouquet">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Hand Bouquet • Large</span>
+                        <h3>Sweet Lily Bouquet</h3>
+                        <p>Bunga lily pink harum dipadukan dengan mawar pastel, anyelir, dan dedaunan hijau segar bernuansa lembut.</p>
+                        <ul class="spec-list">
+                            <li>🌸 Isi: 3 Tangkai Lily Pink + 6 Mawar Pastel & Anyelir</li>
+                            <li>🎀 Wrapping: Soft Pastel Wrap + Pita Organza</li>
+                            <li>📏 Tinggi Buket: ± 55 cm</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 285.000</span>
+                            <span class="size-note">Siap Same-Day</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Sweet Lily Bouquet', 'Rp 285.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KATEGORI 2: TABLE FLOWER & VAS -->
+        <div class="category-block" data-category="table">
+            <div class="category-head">
+                <div>
+                    <h2>2. Paket Table Flower & Vas</h2>
+                    <p>Rangkaian bunga meja siap pajang tanpa perlu repot mencari vas, awet segar di dalam ruangan.</p>
+                </div>
+                <span class="bonus-pill">💧 Gratis Kartu & Vitamin Bunga</span>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge-top">🌿 Best Value</span>
+                        <img class="card-img" src="asset/keranjang-rotan.jpg" alt="Rustic Basket Flower">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Keranjang Rotan</span>
+                        <h3>Rustic Basket Flower</h3>
+                        <p>Rangkaian bunga segar bernuansa pastel cerah dalam keranjang anyaman rotan untuk meja tamu atau hadiah lahiran.</p>
+                        <ul class="spec-list">
+                            <li>🧺 Wadah: Keranjang Rotan Rustic + Floral Foam</li>
+                            <li>🌸 Isi: Mawar Pastel, Krisan, Gompie & Daun Segar</li>
+                            <li>📏 Ukuran: Diameter ± 28 cm</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 200.000</span>
+                            <span class="size-note">Termasuk Keranjang</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Rustic Basket Flower', 'Rp 200.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img class="card-img" src="asset/vas-pastel.jpg" alt="Pastel Bloom Garden">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Vas Keramik</span>
+                        <h3>Pastel Bloom Garden</h3>
+                        <p>Rangkaian bunga segar bergaya taman artistik memadukan calla lily ungu, mawar, dan bunga musiman dalam vas.</p>
+                        <ul class="spec-list">
+                            <li>🏺 Wadah: Vas Keramik Minimalis + Floral Foam</li>
+                            <li>🌸 Isi: Calla Lily, Mawar Soft Pink & Pikok</li>
+                            <li>📏 Tinggi Rangkaian: ± 35 cm</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 275.000</span>
+                            <span class="size-note">Termasuk Vas</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Pastel Bloom Garden', 'Rp 275.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img class="card-img" src="asset/meja-panjang.jpg" alt="Lily Valley Long Table">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Dekorasi Meja Acara</span>
+                        <h3>Lily Valley Long Table</h3>
+                        <p>Rangkaian bunga meja memanjang bernuansa dusty pink dan sage green lengkap dengan aksen lilin makan malam.</p>
+                        <ul class="spec-list">
+                            <li>🕯️ Wadah: Tray Panjang + 2 Lilin Dinner Elegan</li>
+                            <li>🌸 Isi: Lily, Mawar Dusty Pink, Hydrangea & Ruscus</li>
+                            <li>📏 Panjang Rangkaian: ± 60 cm</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 360.000</span>
+                            <span class="size-note">Pesan H-1 Lebih Baik</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Lily Valley Long Table', 'Rp 360.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KATEGORI 3: STANDING & PAPAN UCAPAN -->
+        <div class="category-block" data-category="standing">
+            <div class="category-head">
+                <div>
+                    <h2>3. Paket Standing & Papan Ucapan</h2>
+                    <p>Rangkaian bunga berdiri dan papan ucapan untuk peresmian toko, pernikahan, maupun duka cita.</p>
+                </div>
+                <span class="bonus-pill">🚚 Gratis Desain Pita & Kirim Sukoharjo</span>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge-top">🎉 Paket Hemat Acara</span>
+                        <img class="card-img" src="asset/standing-sage.jpg" alt="Elegant Sage Standing Flower">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Standing Flower • Standard</span>
+                        <h3>Elegant Sage Standing</h3>
+                        <p>Standing flower besi kokoh dengan 1 titik rangkaian bunga segar penuh bernuansa sage green, putih, dan pastel.</p>
+                        <ul class="spec-list">
+                            <li>🏗️ Rangka: Standing Besi Tinggi ± 150 cm</li>
+                            <li>🌸 Isi: Lily, Mawar, Krisan & Daun Monstera/Palm</li>
+                            <li>🎀 Bonus: Pita Ucapan Custom Cetak Jelas</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 500.000</span>
+                            <span class="size-note">Kirim Armada Mobil</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Elegant Sage Standing', 'Rp 500.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img class="card-img" src="asset/papan-ucapan.jpg" alt="Wedding & Congratulation Board">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Papan Ucapan • 200x125 cm</span>
+                        <h3>Wedding / Opening Board</h3>
+                        <p>Papan ucapan rangka kayu rapi dengan mahkota bunga segar di bagian atas dan bawah serta huruf jelas dibaca.</p>
+                        <ul class="spec-list">
+                            <li>📐 Ukuran Papan: 200 cm × 125 cm</li>
+                            <li>🌸 Mahkota: Bunga Segar Atas & Bawah</li>
+                            <li>✍️ Custom: Nama Pengirim & Logo Usaha</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 550.000</span>
+                            <span class="size-note">Siap Kirim Hari H</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Wedding / Opening Board', 'Rp 550.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge-top">👑 Double Cluster</span>
+                        <img class="card-img" src="asset/standing-deluxe.jpg" alt="Grand Opening Deluxe Standing">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Standing Flower • Deluxe</span>
+                        <h3>Grand Opening Deluxe</h3>
+                        <p>Standing flower mewah dengan 2 tingkat rangkaian bunga segar melimpah (atas & tengah) untuk acara VIP.</p>
+                        <ul class="spec-list">
+                            <li>🏗️ Rangka: Standing Besi Gold/Hitam ± 170 cm</li>
+                            <li>🌸 Isi: 2 Titik Rangkaian Lily, Mawar & Anggrek</li>
+                            <li>🎀 Bonus: Banner Ucapan Akrilik/Pita Premium</li>
+                        </ul>
+                        <div class="price-row">
+                            <span class="price-tag">Rp 750.000</span>
+                            <span class="size-note">Kirim Armada Mobil</span>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="pesanPaket('Grand Opening Deluxe', 'Rp 750.000')">Pesan Paket Ini via WA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAMBAHAN PELENGKAP (ADD-ONS) -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <span>Lengkapi Hadiah Anda</span>
+                <h2>Tambahan Spesial (Add-Ons)</h2>
+                <p>Bisa ditambahkan ke paket Hand Bouquet maupun Table Flower pilihan Anda agar hadiah makin berkesan.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="addon-card">
+                    <div class="addon-icon">🍫</div>
+                    <div>
+                        <strong style="color: var(--sage-dark); font-size: 1.05rem;">Cokelat Ferrero / SilverQueen</strong>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.3rem 0;">Disisipkan rapi di dalam rangkaian buket bunga segar.</p>
+                        <span style="font-weight: 700; color: var(--sage-main); font-size: 0.92rem;">+ Rp 35.000</span>
+                    </div>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-icon">👑</div>
+                    <div>
+                        <strong style="color: var(--sage-dark); font-size: 1.05rem;">Topper Wisuda / Balon Foil Mini</strong>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.3rem 0;">Pilihan tulisan "Happy Graduation", "Happy Birthday", atau mahkota mini.</p>
+                        <span style="font-weight: 700; color: var(--sage-main); font-size: 0.92rem;">+ Rp 15.000</span>
+                    </div>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-icon">🛍️</div>
+                    <div>
+                        <strong style="color: var(--sage-dark); font-size: 1.05rem;">Paper Bag Transparan Tebal</strong>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.3rem 0;">Memudahkan buket dibawa saat acara wisuda tanpa takut tertekan.</p>
+                        <span style="font-weight: 700; color: var(--sage-main); font-size: 0.92rem;">+ Rp 20.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABEL PANDUAN MEMILIH PAKET -->
+    <section class="container">
+        <div class="section-title">
+            <span>Panduan Cepat</span>
+            <h2>Perbandingan Tiap Kategori Paket</h2>
+            <p>Bingung menentukan pilihan? Cek ringkasan spesifikasi dan daya tahan masing-masing kategori berikut.</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategori Paket</th>
+                        <th>Cocok Untuk Momen</th>
+                        <th>Estimasi Daya Tahan</th>
+                        <th>Waktu Pemesanan</th>
+                        <th>Rentang Harga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hand Bouquet</strong></td>
+                        <td>Wisuda, Sidang Skripsi, Ulang Tahun, Anniversary</td>
+                        <td>3 – 5 hari (jika dipindah ke vas berisi air)</td>
+                        <td>Bisa dadakan (2–3 jam sebelum kirim)</td>
+                        <td><strong>Rp 185.000 – Rp 285.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Table Flower & Vas</strong></td>
+                        <td>Kado Rumah Baru, Menjenguk, Meja Resepsionis</td>
+                        <td>5 – 7 hari (menggunakan busa basah + vitamin)</td>
+                        <td>Same-Day / H-1 untuk keranjang khusus</td>
+                        <td><strong>Rp 200.000 – Rp 360.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Standing & Papan</strong></td>
+                        <td>Grand Opening Usaha, Pernikahan, Duka Cita</td>
+                        <td>3 – 4 hari di area indoor / semi-outdoor</td>
+                        <td>Minimal 4–5 jam sebelum acara dimulai</td>
+                        <td><strong>Rp 500.000 – Rp 750.000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FAQ KATALOG -->
+    <section class="section-alt">
+        <div class="container">
+            <div class="section-title">
+                <span>Pertanyaan Umum</span>
+                <h2>Informasi Penting Sebelum Memesan</h2>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>1. Apakah warna kertas wrapping dan pita bisa diganti?</h4>
+                    <p>Bisa banget. Anda bebas memilih warna wrapping (sage green, hitam, cream, dusty pink, maroon, atau cokelat kraft) tanpa tambahan biaya selama stok tersedia.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>2. Apakah bunga yang dipakai benar-benar bunga segar?</h4>
+                    <p>Ya, 100% bunga potong segar (bukan bunga plastik/artificial). Kami mengambil stok bunga segar setiap pagi dan menyimpannya di suhu sejuk sebelum dirangkai.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>3. Bagaimana cara pengiriman dan ongkos kirimnya?</h4>
+                    <p>Pengiriman dilakukan via kurir khusus florist dari Sukoharjo. Untuk paket Standing & Papan Ucapan area Sukoharjo Kota sudah gratis ongkos kirim armada mobil.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>4. Apakah boleh request custom sesuai budget tertentu?</h4>
+                    <p>Tentu saja. Jika Anda memiliki budget khusus di luar daftar paket di atas, silakan hubungi admin WhatsApp kami untuk dibuatkan rekomendasi rangkaian yang pas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA CUSTOM -->
+    <section class="container">
+        <div class="cta-banner">
+            <div>
+                <h2>Belum Menemukan Model yang Cocok?</h2>
+                <p>Kirimkan contoh referensi foto atau sebutkan budget Anda, florist kami siap merangkaikan bunga segar sesuai keinginan Anda.</p>
+            </div>
+            <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+                <a href="https://wa.me/6281804790277?text=Halo%20Lily%20Valley%20Flossom,%20saya%20ingin%20tanya%20paket%20custom%20bunga%20segar." target="_blank" class="btn btn-outline">Konsultasi Custom via WA</a>
+                <a href="pemesanan.html" class="btn btn-primary" style="background: var(--sage-main); width: auto;">Isi Form Pemesanan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <h3 style="font-size: 1.7rem; color: var(--white); margin-bottom: 0.4rem;">🌿 Lily Valley Flossom</h3>
+                <p style="font-size: 0.9rem; max-width: 340px;">Toko bunga segar pilihan untuk setiap momen spesial. Dirangkai dengan ketulusan dan estetika alami.</p>
+            </div>
+            <div class="footer-links">
+                <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Navigasi Halaman</strong>
+                <a href="index.html">Beranda</a>
+                <a href="katalog.html">Katalog Paket</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="artikel.html">Artikel Perawatan Bunga</a>
+                <a href="pemesanan.html">Form Pemesanan</a>
+                <a href="kontak.html">Kontak & Ulasan (★ 4.9)</a>
+            </div>
+            <div>
+                <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Kontak Resmi</strong>
+                <p style="font-size: 0.9rem;">WhatsApp: 0818-0479-0277</p>
+                <p style="font-size: 0.9rem;">Lokasi: Sukoharjo, Jawa Tengah</p>
+                <p style="font-size: 0.9rem;">Buka: Setiap Hari (08.00 – 20.00 WIB)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Lily Valley Flossom. Seluruh Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script>
+        function filterKategori(kategori, tombolAktif) {
+            var semuaTombol = document.querySelectorAll('.filter-btn');
+            for (var i = 0; i < semuaTombol.length; i++) {
+                semuaTombol[i].classList.remove('active');
+            }
+            tombolAktif.classList.add('active');
+
+            var semuaBlok = document.querySelectorAll('.category-block');
+            for (var j = 0; j < semuaBlok.length; j++) {
+                if (kategori === 'semua' || semuaBlok[j].getAttribute('data-category') === kategori) {
+                    semuaBlok[j].style.display = 'block';
+                } else {
+                    semuaBlok[j].style.display = 'none';
+                }
+            }
+        }
+
+        function pesanPaket(namaPaket, hargaPaket) {
+            var nomorWA = "6281804790277";
+            var pesan = "Halo Lily Valley Flossom, saya ingin memesan paket *" + namaPaket + "* (" + hargaPaket + "). Boleh info ketersediaan dan jadwal pengirimannya?";
+            window.open("https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan), "_blank");
+        }
+    </script>
+
+
+    <script>
+        // Otomatis menyesuaikan jika nama file di komputer memiliki ekstensi ganda (.jpg.jpg / .mp4.mp4)
+        document.querySelectorAll('img').forEach(function(img) {
+            img.onerror = function() {
+                if (!this.dataset.triedDouble) {
+                    this.dataset.triedDouble = "1";
+                    var src = this.getAttribute('src');
+                    if (src.endsWith('.jpg')) this.src = src + '.jpg';
+                    else if (src.endsWith('.jpeg')) this.src = src.replace('.jpeg', '.jpg.jpeg');
+                }
+            };
+        });
+        document.querySelectorAll('video source').forEach(function(source) {
+            var video = source.parentElement;
+            video.addEventListener('error', function() {
+                if (!video.dataset.triedDouble) {
+                    video.dataset.triedDouble = "1";
+                    var src = source.getAttribute('src');
+                    if (src.endsWith('.mp4')) {
+                        source.setAttribute('src', src + '.mp4');
+                        video.load();
+                    }
+                }
+            }, true);
+        });
+    </script>
+</body>
+</html>
