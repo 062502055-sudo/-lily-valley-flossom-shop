@@ -573,6 +573,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="nav-menu.css">
 </head>
 <body>
 
@@ -584,9 +585,16 @@
                 <ul>
                     <li><a href="index.html">Beranda</a></li>
                     <li><a href="katalog.html">Katalog Paket</a></li>
-                    <li><a href="tentang.html">Tentang & Ulasan</a></li>
-                    <li><a href="artikel.html" class="active">Artikel</a></li>
-                    <li><a href="kontak.html">Kontak & Pesan</a></li>
+                    <li><a href="pemesanan.html">Pemesanan</a></li>
+                    <li><a href="kontak.html">Kontak & Ulasan</a></li>
+                    <li><a href="katalog.html#cart" class="cart-toggle cart-link" aria-label="Buka keranjang"><span>🛒 Keranjang</span><span class="cart-count" aria-live="polite">0</span></a></li>
+                    <li class="nav-more">
+                        <button type="button" class="nav-more-toggle active" aria-label="Menu Tentang Kami dan Artikel" aria-expanded="false" aria-controls="nav-more-menu">⋮</button>
+                        <ul class="nav-more-menu" id="nav-more-menu" hidden>
+                            <li><a href="tentang.html">Tentang Kami</a></li>
+                            <li><a href="artikel.html" class="active">Artikel</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -614,7 +622,7 @@
 
         <!-- ARTIKEL PILIHAN UTAMA (FEATURED) -->
         <div class="featured-article" data-cat="perawatan" data-title="7 cara merawat buket bunga segar agar awet mekar hingga 7 hari">
-            <img class="featured-img" src="Sweet%20Lily%20Bouquet(1).jpg" alt="Cara Merawat Buket Bunga Segar">
+            <img class="featured-img" src="asset/perawatan-buket.jpg" alt="Cara Merawat Buket Bunga Segar">
             <div class="featured-body">
                 <div class="meta-line">
                     <span class="cat-pill">🌟 Artikel Pilihan • Perawatan Bunga</span>
@@ -632,7 +640,7 @@
 
             <!-- ARTIKEL 2 -->
             <article class="article-card" data-cat="panduan" data-title="panduan memilih hand bouquet wisuda dan sidang skripsi yang estetik">
-                <img class="article-img" src="Graduation%20Sun%20Bloom(1).jpg" alt="Buket Wisuda">
+                <img class="article-img" src="asset/buket-wisuda-2..jpg" alt="Buket Wisuda">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Panduan Hadiah</span>
@@ -646,7 +654,7 @@
 
             <!-- ARTIKEL 3 -->
             <article class="article-card" data-cat="makna" data-title="arti warna bunga mawar merah pink putih kuning dan peach">
-                <img class="article-img" src="Sweet%20Lily%20Bouquet%20(2).jpg" alt="Arti Warna Mawar">
+                <img class="article-img" src="asset/warna-mawar.jpg" alt="Arti Warna Mawar">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Makna & Ucapan</span>
@@ -660,7 +668,7 @@
 
             <!-- ARTIKEL 4 -->
             <article class="article-card" data-cat="makna" data-title="25 inspirasi kalimat kartu ucapan untuk wisuda ulang tahun dan pembukaan toko">
-                <img class="article-img" src="foto%20bucket.jpg" alt="Kartu Ucapan Bunga">
+                <img class="article-img" src="asset/kartu-ucapan..jpg" alt="Kartu Ucapan Bunga">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Makna & Ucapan</span>
@@ -674,7 +682,7 @@
 
             <!-- ARTIKEL 5 -->
             <article class="article-card" data-cat="perawatan" data-title="cara merawat table flower dalam floral foam busa basah">
-                <img class="article-img" src="Instagram.jpg" alt="Perawatan Table Flower">
+                <img class="article-img" src="asset/floral-foam..jpg" alt="Perawatan Table Flower">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Perawatan Bunga</span>
@@ -688,7 +696,7 @@
 
             <!-- ARTIKEL 6 -->
             <article class="article-card" data-cat="panduan" data-title="perbedaan standing flower dan papan ucapan mana yang cocok untuk acara">
-                <img class="article-img" src="depan%20toko%20bunga.jpg" alt="Standing Flower vs Papan Ucapan">
+                <img class="article-img" src="asset/standing-flowers-2.jfif" alt="Standing Flower vs Papan Ucapan">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Panduan Hadiah</span>
@@ -702,7 +710,7 @@
 
             <!-- ARTIKEL 7 -->
             <article class="article-card" data-cat="panduan" data-title="tips memilih bunga segar untuk menjenguk kerabat di rumah sakit">
-                <img class="article-img" src="table%20flowers.jpg" alt="Bunga Menjenguk">
+                <img class="article-img" src="asset/bunga-jenguk..jpg" alt="Bunga Menjenguk">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Panduan Hadiah</span>
@@ -716,7 +724,7 @@
 
             <!-- ARTIKEL 8 -->
             <article class="article-card" data-cat="perawatan" data-title="cara mengeringkan bunga buket kenangan menjadi dried flower">
-                <img class="article-img" src="Sweet%20Lily%20Bouquet(1).jpg" alt="Mengeringkan Bunga Buket">
+                <img class="article-img" src="asset/perawatan-buket.jpg" alt="Mengeringkan Bunga Buket">
                 <div class="article-body">
                     <div class="meta-line">
                         <span class="cat-pill">Perawatan Bunga</span>
@@ -822,9 +830,10 @@
                 <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Navigasi Halaman</strong>
                 <a href="index.html">Beranda</a>
                 <a href="katalog.html">Katalog Paket</a>
-                <a href="tentang.html">Tentang & Ulasan (★ 4.9)</a>
+                <a href="tentang.html">Tentang Kami</a>
                 <a href="artikel.html">Artikel Perawatan Bunga</a>
-                <a href="kontak.html">Kontak & Pemesanan</a>
+                <a href="pemesanan.html">Form Pemesanan</a>
+                <a href="kontak.html">Kontak & Ulasan (★ 4.9)</a>
             </div>
             <div>
                 <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Kontak Resmi</strong>
@@ -844,7 +853,7 @@
                 judul: "7 Cara Merawat Buket Bunga Segar Agar Awet Mekar Hingga 7 Hari",
                 kategori: "Perawatan Bunga",
                 waktu: "4 menit baca • 1 Desember 2026",
-                gambar: "Sweet%20Lily%20Bouquet(1).jpg",
+                gambar: "asset/perawatan-buket.jpg",
                 isi: "<p>Bunga potong segar tetap membutuhkan asupan air dan nutrisi setelah dipetik agar kelopaknya tidak cepat mengering. Jika Anda baru saja menerima Hand Bouquet dari Lily Valley Flossom, lakukan langkah berikut setelah acara selesai:</p>" +
                      "<h4>1. Lepas Kertas Wrapping Bagian Bawah</h4>" +
                      "<p>Setelah sesi foto selesai, buka ikatan kertas pembungkus secara perlahan agar batang bunga bisa bernapas dan tidak lembap berlebihan.</p>" +
@@ -865,7 +874,7 @@
                 judul: "Panduan Memilih Hand Bouquet Wisuda & Sidang Skripsi",
                 kategori: "Panduan Hadiah",
                 waktu: "3 menit baca • 28 November 2026",
-                gambar: "Graduation%20Sun%20Bloom(1).jpg",
+                gambar: "asset/buket-wisuda-2..jpg",
                 isi: "<p>Momen kelulusan adalah salah satu hari paling bersejarah dalam hidup seseorang. Agar buket bunga yang Anda berikan tampak selaras dengan pakaian wisuda dan tetap nyaman dibawa seharian, perhatikan tiga hal berikut:</p>" +
                      "<ul>" +
                      "<li><strong>Pilih Warna Bunga yang Kontras dengan Toga:</strong> Karena toga wisuda umumnya berwarna hitam atau gelap, bunga berwarna cerah seperti <em>Graduation Sun Bloom</em> (bunga matahari kuning) atau <em>Sweet Lily Bouquet</em> (pink lembut) akan terlihat sangat menonjol di kamera.</li>" +
@@ -877,7 +886,7 @@
                 judul: "Arti di Balik Warna Bunga Mawar: Jangan Sampai Salah Pilih!",
                 kategori: "Makna & Ucapan",
                 waktu: "4 menit baca • 24 November 2026",
-                gambar: "Sweet%20Lily%20Bouquet%20(2).jpg",
+                gambar: "asset/warna-mawar.jpg",
                 isi: "<p>Mawar merupakan bunga paling populer sepanjang masa, tetapi setiap warna kelopaknya menyimpan pesan emosional yang berbeda:</p>" +
                      "<ul>" +
                      "<li><strong>Mawar Merah (Classic Red Rose):</strong> Melambangkan cinta yang dalam, keromantisan, dan penghargaan tertinggi. Paling pas untuk pasangan di hari anniversary atau ulang tahun.</li>" +
@@ -890,7 +899,7 @@
                 judul: "25 Inspirasi Kalimat Kartu Ucapan Wisuda, Ulang Tahun & Grand Opening",
                 kategori: "Makna & Ucapan",
                 waktu: "5 menit baca • 20 November 2026",
-                gambar: "foto%20bucket.jpg",
+                gambar: "asset/kartu-ucapan..jpg",
                 isi: "<p>Di Lily Valley Flossom, setiap pembelian paket sudah gratis kartu ucapan custom. Berikut beberapa contoh kalimat singkat yang bisa langsung Anda gunakan:</p>" +
                      "<h4>Ucapan Wisuda & Sidang Skripsi</h4>" +
                      "<ul>" +
@@ -913,7 +922,7 @@
                 judul: "Cara Merawat Table Flower dalam Floral Foam Agar Tidak Cepat Kering",
                 kategori: "Perawatan Bunga",
                 waktu: "3 menit baca • 15 November 2026",
-                gambar: "Instagram.jpg",
+                gambar: "asset/floral-foam..jpg",
                 isi: "<p>Paket <em>Table Flower & Vas</em> maupun <em>Rustic Basket Flower</em> dirangkai di atas busa hijau khusus florist (floral foam) yang sudah direndam air dan vitamin bunga.</p>" +
                      "<p>Anda tidak perlu mencabut bunga dari busa tersebut. Cukup tuangkan <strong>setengah gelas air bersih (± 100 ml) secara perlahan tepat ke bagian tengah busa</strong> setiap pagi atau dua hari sekali agar busa tetap lembap. Hindari menyiramkan air langsung ke kelopak bunga agar tidak menimbulkan bercak cokelat.</p>"
             },
@@ -921,7 +930,7 @@
                 judul: "Standing Flower vs Papan Ucapan: Mana yang Paling Tepat untuk Acara?",
                 kategori: "Panduan Hadiah",
                 waktu: "4 menit baca • 10 November 2026",
-                gambar: "depan%20toko%20bunga.jpg",
+                gambar: "asset/standing-flowers-2.jfif",
                 isi: "<p>Keduanya sama-sama menjadi bentuk apresiasi formal untuk pernikahan, pelantikan, maupun pembukaan toko baru, namun penempatannya berbeda:</p>" +
                      "<ul>" +
                      "<li><strong>Pilih Standing Flower Jika:</strong> Acara diadakan di dalam ruangan (ballroom hotel, gedung pertemuan, restoran, atau area teras kafe). Standing flower bertumpu pada rangka besi ramping sehingga tampak mewah, modern, dan tidak memakan banyak tempat.</li>" +
@@ -932,7 +941,7 @@
                 judul: "Etika & Tips Memilih Rangkaian Bunga untuk Menjenguk Orang Sakit",
                 kategori: "Panduan Hadiah",
                 waktu: "3 menit baca • 5 November 2026",
-                gambar: "table%20flowers.jpg",
+                gambar: "asset/bunga-jenguk..jpg",
                 isi: "<p>Mengirimkan bunga segar untuk kerabat yang sedang dalam masa pemulihan terbukti membantu menaikkan suasana hati. Namun, perhatikan tiga hal ini sebelum memesan:</p>" +
                      "<ul>" +
                      "<li><strong>Pilih yang Sudah Dilengkapi Vas / Keranjang:</strong> Keluarga pasien di rumah sakit sering kali tidak memiliki vas cadangan. Paket seperti <em>Rustic Basket Flower</em> atau <em>Pastel Bloom Garden</em> sudah siap letak di meja nakas tanpa repot.</li>" +
@@ -944,7 +953,7 @@
                 judul: "Cara Mengeringkan Buket Bunga Kenangan Menjadi Pajangan Awet Tahunan",
                 kategori: "Perawatan Bunga",
                 waktu: "4 menit baca • 1 November 2026",
-                gambar: "Sweet%20Lily%20Bouquet(1).jpg",
+                gambar: "asset/perawatan-buket.jpg",
                 isi: "<p>Bunga mawar, baby breath, krisan, dan daun eucalyptus sangat bagus jika dikeringkan menjadi <em>dried flower</em>. Caranya sangat mudah:</p>" +
                      "<ol style='margin-left:1.25rem; margin-bottom:1rem;'>" +
                      "<li>Keluarkan bunga dari vas sebelum kelopaknya mulai rontok, lalu keringkan batang bagian bawah dengan tisu.</li>" +
@@ -1006,5 +1015,33 @@
         }
     </script>
 
+
+    <script>
+        // Otomatis menyesuaikan jika nama file di komputer memiliki ekstensi ganda (.jpg.jpg / .mp4.mp4)
+        document.querySelectorAll('img').forEach(function(img) {
+            img.onerror = function() {
+                if (!this.dataset.triedDouble) {
+                    this.dataset.triedDouble = "1";
+                    var src = this.getAttribute('src');
+                    if (src.endsWith('.jpg')) this.src = src + '.jpg';
+                    else if (src.endsWith('.jpeg')) this.src = src.replace('.jpeg', '.jpg.jpeg');
+                }
+            };
+        });
+        document.querySelectorAll('video source').forEach(function(source) {
+            var video = source.parentElement;
+            video.addEventListener('error', function() {
+                if (!video.dataset.triedDouble) {
+                    video.dataset.triedDouble = "1";
+                    var src = source.getAttribute('src');
+                    if (src.endsWith('.mp4')) {
+                        source.setAttribute('src', src + '.mp4');
+                        video.load();
+                    }
+                }
+            }, true);
+        });
+    </script>
+    <script src="nav-menu.js"></script>
 </body>
 </html>

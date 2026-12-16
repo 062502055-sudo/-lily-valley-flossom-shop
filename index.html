@@ -54,12 +54,10 @@
         .section-title h2 { font-size: 2.5rem; color: var(--sage-dark); margin-top: 0.35rem; }
         .section-title p { color: var(--text-muted); max-width: 620px; margin: 0.5rem auto 0; }
 
-        /* VIDEO SHOWCASE BERANDA */
         .video-showcase { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.25rem; align-items: center; background: var(--cream-bg); padding: 2rem; border-radius: 24px; border: 1px solid #DCE6DF; }
         .video-wrapper { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #1e2722; }
         .video-wrapper video { width: 100%; height: auto; display: block; max-height: 360px; object-fit: cover; }
 
-        /* 3 KATEGORI UTAMA */
         .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
         .cat-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid #EEF2EF; display: flex; flex-direction: column; }
         .cat-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
@@ -79,6 +77,7 @@
             .hero h1 { font-size: 2.6rem; }
         }
     </style>
+    <link rel="stylesheet" href="nav-menu.css">
 </head>
 <body>
     <header>
@@ -88,9 +87,16 @@
                 <ul>
                     <li><a href="index.html" class="active">Beranda</a></li>
                     <li><a href="katalog.html">Katalog Paket</a></li>
-                    <li><a href="tentang.html">Tentang & Ulasan</a></li>
-                    <li><a href="artikel.html">Artikel</a></li>
-                    <li><a href="kontak.html">Kontak & Pesan</a></li>
+                    <li><a href="pemesanan.html">Pemesanan</a></li>
+                    <li><a href="kontak.html">Kontak & Ulasan</a></li>
+                    <li><a href="katalog.html#cart" class="cart-toggle cart-link" aria-label="Buka keranjang"><span>🛒 Keranjang</span><span class="cart-count" aria-live="polite">0</span></a></li>
+                    <li class="nav-more">
+                        <button type="button" class="nav-more-toggle" aria-label="Menu Tentang Kami dan Artikel" aria-expanded="false" aria-controls="nav-more-menu">⋮</button>
+                        <ul class="nav-more-menu" id="nav-more-menu" hidden>
+                            <li><a href="tentang.html">Tentang Kami</a></li>
+                            <li><a href="artikel.html">Artikel</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -103,11 +109,11 @@
             <p>Lily Valley Flossom merangkai bunga segar setiap hari dengan sentuhan estetika sage green & pastel yang elegan untuk wisuda, ulang tahun, pernikahan, hingga peresmian usaha.</p>
             <div class="hero-btns">
                 <a href="katalog.html" class="btn btn-primary">Lihat Katalog Paket</a>
-                <a href="kontak.html" class="btn btn-outline">Pesan via WhatsApp</a>
+                <a href="pemesanan.html" class="btn btn-outline">Pesan Sekarang</a>
             </div>
         </div>
         <div class="hero-media">
-            <img src="depan-toko.jpg" alt="Toko Bunga Lily Valley Flossom">
+            <img src="asset/depan-toko..jpg" alt="Toko Bunga Lily Valley Flossom">
             <div class="hero-badge-card">
                 <div>
                     <strong style="color: var(--sage-dark); display: block;">★ 4.9 / 5.0 Ulasan Pelanggan</strong>
@@ -118,7 +124,6 @@
         </div>
     </section>
 
-    <!-- VIDEO SUASANA BUNGA SEGAR -->
     <section class="section-alt">
         <div class="container">
             <div class="section-title">
@@ -128,8 +133,8 @@
             </div>
             <div class="video-showcase">
                 <div class="video-wrapper">
-                    <video autoplay muted loop playsinline controls poster="depan-toko.jpg">
-                        <source src="video-beranda.mp4" type="video/mp4">
+                    <video controls playsinline muted loop preload="metadata" autoplay poster="asset/depan-toko.jpg">
+                        <source src="asset/Video-beranda.mp4" type="video/mp4">
                         Browser Anda tidak mendukung pemutaran video.
                     </video>
                 </div>
@@ -143,7 +148,6 @@
         </div>
     </section>
 
-    <!-- 3 KATEGORI PAKET -->
     <section class="container">
         <div class="section-title">
             <span>Koleksi Paket Bundling</span>
@@ -153,7 +157,7 @@
 
         <div class="cat-grid">
             <div class="cat-card">
-                <img src="buket-utama.jpg" alt="Paket Hand Bouquet">
+                <img src="asset/buket-utama..jpg" alt="Paket Hand Bouquet">
                 <div class="cat-body">
                     <h3>Paket Hand Bouquet</h3>
                     <p>Buket tangan bunga segar dengan kertas wrapping waterproof estetik untuk wisuda, sidang skripsi, ulang tahun, dan anniversary.</p>
@@ -163,7 +167,7 @@
             </div>
 
             <div class="cat-card">
-                <img src="table-flower.jpg" alt="Paket Table Flower">
+                <img src="asset/table-flower.jpg" alt="Paket Table Flower">
                 <div class="cat-body">
                     <h3>Paket Table Flower & Vas</h3>
                     <p>Rangkaian bunga meja dalam vas kaca maupun keranjang rotan lengkap dengan floral foam basah untuk dekorasi ruangan dan hadiah menjenguk.</p>
@@ -173,7 +177,7 @@
             </div>
 
             <div class="cat-card">
-                <img src="standing-utama.jpg" alt="Paket Standing Flower & Bunga Papan">
+                <img src="asset/standing-utama.jpeg" alt="Paket Standing Flower & Bunga Papan">
                 <div class="cat-body">
                     <h3>Standing Flower & Bunga Papan</h3>
                     <p>Rangkaian ucapan selamat berukuran besar dengan bunga segar asli untuk grand opening toko, pernikahan, dan acara resmi.</p>
@@ -194,9 +198,10 @@
                 <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Navigasi Halaman</strong>
                 <a href="index.html">Beranda</a>
                 <a href="katalog.html">Katalog Paket</a>
-                <a href="tentang.html">Tentang & Ulasan (★ 4.9)</a>
+                <a href="tentang.html">Tentang Kami</a>
                 <a href="artikel.html">Artikel Perawatan Bunga</a>
-                <a href="kontak.html">Kontak & Pemesanan</a>
+                <a href="pemesanan.html">Form Pemesanan</a>
+                <a href="kontak.html">Kontak & Ulasan (★ 4.9)</a>
             </div>
             <div>
                 <strong style="color: var(--white); display: block; margin-bottom: 0.5rem;">Kontak Resmi</strong>
@@ -207,5 +212,20 @@
         </div>
         <div class="footer-bottom">&copy; 2026 Lily Valley Flossom. Seluruh Hak Cipta Dilindungi.</div>
     </footer>
+
+    <script>
+        // Otomatis menyesuaikan jika nama file di komputer memiliki ekstensi ganda (.jpg.jpg / .mp4.mp4)
+        document.querySelectorAll('img').forEach(function(img) {
+            img.onerror = function() {
+                if (!this.dataset.triedDouble) {
+                    this.dataset.triedDouble = "1";
+                    var src = this.getAttribute('src');
+                    if (src.endsWith('.jpg')) this.src = src + '.jpg';
+                    else if (src.endsWith('.jpeg')) this.src = src.replace('.jpeg', '.jpg.jpeg');
+                }
+            };
+        });
+    </script>
+    <script src="nav-menu.js"></script>
 </body>
 </html>
