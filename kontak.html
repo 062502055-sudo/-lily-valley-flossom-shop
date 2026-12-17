@@ -59,6 +59,20 @@
         .form-control:focus { outline: none; border-color: var(--sage-main); }
         .form-message { color: var(--sage-dark); font-size: 0.9rem; margin-top: 0.75rem; }
         .form-message.is-error { color: #A12C2C; }
+        .service-form-box { max-width: 760px; }
+        .response-badge { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 1.25rem; padding: 0.45rem 0.85rem; border: 1px solid #C9DCCF; border-radius: 50px; background: #EAF3EC; color: var(--sage-dark); font-size: 0.82rem; font-weight: 700; }
+        .form-help { margin: -0.65rem 0 1rem; color: var(--text-muted); font-size: 0.8rem; }
+        .product-picker { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start; }
+        .product-picker .form-control { margin-bottom: 0; }
+        .product-add { min-height: 48px; padding: 0.7rem 1rem; border: 1px solid #B9CDBF; border-radius: 12px; background: var(--sage-light); color: var(--sage-dark); font: inherit; font-weight: 700; cursor: pointer; }
+        .product-add:hover { background: #DCE9DF; }
+        .product-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 1rem; }
+        .product-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.55rem 0.4rem 0.8rem; border: 1px solid #C9DCCF; border-radius: 50px; background: #F1F6F2; color: var(--sage-dark); font-size: 0.82rem; font-weight: 600; }
+        .product-chip button { display: inline-grid; width: 1.35rem; height: 1.35rem; place-items: center; border: 0; border-radius: 50%; background: #DCE9DF; color: var(--sage-dark); font-size: 1rem; line-height: 1; cursor: pointer; }
+        .product-chip button:hover { background: #C8DACD; }
+        .complaint-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin: 0 0 1rem; }
+        .complaint-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border: 1px solid #D3E0D7; border-radius: 12px; background: var(--white); color: var(--text-muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+        .complaint-option input { accent-color: var(--sage-main); }
         .btn-primary { background: var(--sage-dark); color: var(--white); border: none; padding: 0.88rem 1.75rem; border-radius: 50px; font-weight: 600; font-size: 0.93rem; cursor: pointer; transition: 0.2s; }
         .btn-primary:hover { background: var(--sage-main); }
 
@@ -68,6 +82,12 @@
         .footer-bottom { max-width: 1140px; margin: 1.5rem auto 0; text-align: center; font-size: 0.85rem; color: #A8BDB0; }
 
         @media (max-width: 900px) { .contact-cards, .review-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) {
+            .review-form-box { padding: 1.4rem; }
+            .product-picker { grid-template-columns: 1fr; }
+            .product-add { width: 100%; }
+            .complaint-options { grid-template-columns: 1fr; }
+        }
     </style>
     <link rel="stylesheet" href="nav-menu.css">
 </head>
@@ -148,34 +168,61 @@
             </div>
 
             <div class="review-form-box">
-                <h3 style="font-size: 1.85rem; color: var(--sage-dark); margin-bottom: 0.4rem;">Tulis Komentar & Ulasan Anda</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Bagikan kesan kesegaran bunga dan pelayanan Lily Valley Flossom di kolom komentar di bawah ini.</p>
-                <form onsubmit="tambahUlasan(event)">
-                    <label for="namaPengulas">Nama Lengkap</label>
-                    <input type="text" id="namaPengulas" class="form-control" placeholder="Masukkan nama Anda" required>
+                <h3 style="font-size: 1.85rem; color: var(--sage-dark); margin-bottom: 0.4rem;">Formulir Komplain & Layanan Pelanggan</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.8rem;">Ada kendala dengan bunga segar atau layanan kami? Ceritakan detailnya agar tim Lily Valley Flossom dapat membantu.</p>
+                <div class="response-badge" role="note">🌿 Respon layanan pelanggan maksimal 1x24 jam</div>
+                <form id="formKomplain">
+                    <label for="namaKomplain">Nama Lengkap</label>
+                    <input type="text" id="namaKomplain" name="name" class="form-control" autocomplete="name" placeholder="Masukkan nama Anda" required>
 
-                    <label for="ratingPengulas">Rating Penilaian</label>
-                    <select id="ratingPengulas" class="form-control">
-                        <option value="★★★★★">★★★★★ (5/5 — Sangat Puas)</option>
-                        <option value="★★★★☆">★★★★☆ (4/5 — Puas)</option>
-                        <option value="★★★☆☆">★★★☆☆ (3/5 — Cukup)</option>
+                    <label for="waKomplain">Nomor WhatsApp</label>
+                    <input type="tel" id="waKomplain" name="phone" class="form-control" autocomplete="tel" placeholder="Contoh: 081234567890" required>
+
+                    <label for="topikKomplain">Topik Layanan</label>
+                    <select id="topikKomplain" name="topic" class="form-control" required>
+                        <option value="">Pilih topik komplain</option>
+                        <option value="Kualitas / kesegaran bunga">Kualitas / kesegaran bunga</option>
+                        <option value="Pesanan tidak sesuai">Pesanan tidak sesuai</option>
+                        <option value="Pertanyaan produk atau perawatan">Pertanyaan produk atau perawatan</option>
+                        <option value="Layanan dan komunikasi">Layanan dan komunikasi</option>
+                        <option value="Lainnya">Lainnya</option>
                     </select>
 
-                    <label for="paketDiulas">Paket yang Dipesan</label>
-                    <select id="paketDiulas" class="form-control">
-                        <option value="Paket Hand Bouquet">Paket Hand Bouquet</option>
-                        <option value="Paket Table Flower & Vas">Paket Table Flower & Vas</option>
-                        <option value="Standing Flower & Bunga Papan">Standing Flower & Bunga Papan</option>
-                    </select>
+                    <label for="produkKomplain">Produk yang Terkait</label>
+                    <div class="product-picker">
+                        <select id="produkKomplain" class="form-control" aria-label="Pilih produk untuk ditambahkan">
+                            <option value="">Pilih produk</option>
+                            <option>Graduation Sun Bloom</option>
+                            <option>Classic Red Rose</option>
+                            <option>Sweet Lily Bouquet</option>
+                            <option>Rustic Basket Flower</option>
+                            <option>Pastel Bloom Garden</option>
+                            <option>Lily Valley Long Table</option>
+                            <option>Elegant Sage Standing</option>
+                            <option>Wedding / Opening Board</option>
+                            <option>Grand Opening Deluxe</option>
+                            <option>Produk / pesanan lainnya</option>
+                        </select>
+                        <button class="product-add" id="tambahProdukKomplain" type="button">+ Tambah Produk</button>
+                    </div>
+                    <div class="product-chips" id="produkTerpilih" aria-live="polite" aria-label="Produk terpilih"></div>
+                    <p class="form-help">Pilih satu atau beberapa produk. Hapus pilihan menggunakan tombol × pada chip.</p>
 
-                    <label for="isiUlasan">Komentar / Ulasan</label>
-                    <textarea id="isiUlasan" class="form-control" rows="3" placeholder="Tulis ulasan kesegaran bunga, wrapping, dan pengiriman..." required></textarea>
+                    <label>Bagian yang Dikeluhkan (pilih semua yang sesuai)</label>
+                    <div class="complaint-options" role="group" aria-label="Bagian yang dikeluhkan">
+                        <label class="complaint-option"><input type="checkbox" name="issueArea" value="Bunga segar"> Bunga segar</label>
+                        <label class="complaint-option"><input type="checkbox" name="issueArea" value="Wrapping / pita"> Wrapping / pita</label>
+                        <label class="complaint-option"><input type="checkbox" name="issueArea" value="Pengiriman"> Pengiriman</label>
+                    </div>
 
-                    <label for="fotoPengulas">Foto Ulasan (wajib)</label>
-                    <input type="file" id="fotoPengulas" class="form-control" accept="image/*" required>
-                    <p id="statusUlasan" class="form-message" role="status" aria-live="polite"></p>
+                    <label for="detailKomplain">Ceritakan kendala Anda</label>
+                    <textarea id="detailKomplain" name="details" class="form-control" rows="4" placeholder="Jelaskan masalah, waktu kejadian, dan informasi lain yang membantu kami menindaklanjuti..." required></textarea>
 
-                    <button type="submit" class="btn-primary">Kirim Komentar Ulasan</button>
+                    <label for="solusiKomplain">Bantuan yang diharapkan (opsional)</label>
+                    <input type="text" id="solusiKomplain" name="resolution" class="form-control" placeholder="Contoh: konsultasi, penggantian, atau tindak lanjut">
+
+                    <p id="statusKomplain" class="form-message" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn-primary">Kirim Komplain via WhatsApp</button>
                 </form>
             </div>
         </div>
@@ -207,63 +254,112 @@
     </footer>
 
     <script>
-        function tambahUlasan(e) {
-            e.preventDefault();
-            var nama = document.getElementById('namaPengulas').value.trim();
-            var rating = document.getElementById('ratingPengulas').value;
-            var paket = document.getElementById('paketDiulas').value;
-            var teks = document.getElementById('isiUlasan').value.trim();
-            var foto = document.getElementById('fotoPengulas').files[0];
-            var status = document.getElementById('statusUlasan');
+        (function() {
+            var storeWhatsApp = '6281804790277';
+            var form = document.getElementById('formKomplain');
+            var productSelect = document.getElementById('produkKomplain');
+            var selectedProducts = document.getElementById('produkTerpilih');
+            var status = document.getElementById('statusKomplain');
+            var products = [];
 
-            status.textContent = '';
-            status.classList.remove('is-error');
+            function renderProducts() {
+                selectedProducts.textContent = '';
+                products.forEach(function(product, index) {
+                    var chip = document.createElement('span');
+                    chip.className = 'product-chip';
+                    chip.appendChild(document.createTextNode(product));
 
-            if (!foto || !foto.type.startsWith('image/')) {
-                status.textContent = 'Pilih file gambar untuk mengirim ulasan.';
-                status.classList.add('is-error');
-                return;
+                    var removeButton = document.createElement('button');
+                    removeButton.type = 'button';
+                    removeButton.textContent = '×';
+                    removeButton.setAttribute('aria-label', 'Hapus ' + product);
+                    removeButton.dataset.productIndex = String(index);
+                    chip.appendChild(removeButton);
+                    selectedProducts.appendChild(chip);
+                });
             }
 
-            var fotoUrl;
-            try {
-                fotoUrl = URL.createObjectURL(foto);
-            } catch (error) {
-                status.textContent = 'Foto tidak dapat dibuka. Silakan pilih file gambar lain.';
-                status.classList.add('is-error');
-                return;
-            }
+            document.getElementById('tambahProdukKomplain').addEventListener('click', function() {
+                var product = productSelect.value;
+                if (!product) {
+                    status.textContent = 'Pilih produk yang ingin ditambahkan terlebih dahulu.';
+                    status.classList.add('is-error');
+                    productSelect.focus();
+                    return;
+                }
+                if (products.indexOf(product) === -1) {
+                    products.push(product);
+                    renderProducts();
+                }
+                productSelect.value = '';
+                status.textContent = '';
+                status.classList.remove('is-error');
+            });
 
-            var card = document.createElement('div');
-            card.className = 'review-card';
+            selectedProducts.addEventListener('click', function(event) {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+                var removeButton = event.target.closest('button[data-product-index]');
+                if (!removeButton) {
+                    return;
+                }
+                products.splice(Number(removeButton.dataset.productIndex), 1);
+                renderProducts();
+            });
 
-            var thumbnail = document.createElement('img');
-            thumbnail.className = 'review-photo';
-            thumbnail.src = fotoUrl;
-            thumbnail.alt = 'Foto ulasan dari ' + nama;
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                status.textContent = '';
+                status.classList.remove('is-error');
 
-            var stars = document.createElement('div');
-            stars.className = 'stars';
-            stars.textContent = rating;
+                if (products.length === 0) {
+                    status.textContent = 'Pilih minimal satu produk terkait komplain.';
+                    status.classList.add('is-error');
+                    productSelect.focus();
+                    return;
+                }
 
-            var reviewText = document.createElement('p');
-            reviewText.style.fontSize = '0.92rem';
-            reviewText.style.marginBottom = '0.75rem';
-            reviewText.textContent = '"' + teks + '"';
+                var issueAreas = Array.from(form.querySelectorAll('input[name="issueArea"]:checked'))
+                    .map(function(input) { return input.value; });
+                if (issueAreas.length === 0) {
+                    status.textContent = 'Pilih minimal satu bagian yang dikeluhkan.';
+                    status.classList.add('is-error');
+                    form.querySelector('input[name="issueArea"]').focus();
+                    return;
+                }
 
-            var reviewer = document.createElement('strong');
-            reviewer.style.color = 'var(--sage-dark)';
-            reviewer.style.fontSize = '0.88rem';
-            reviewer.textContent = '— ' + nama + ' (' + paket + ')';
+                var ticketDate = new Date();
+                var dateStamp = ticketDate.getFullYear().toString() +
+                    String(ticketDate.getMonth() + 1).padStart(2, '0') +
+                    String(ticketDate.getDate()).padStart(2, '0');
+                var randomPart = window.crypto && window.crypto.getRandomValues
+                    ? window.crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(0, 5)
+                    : Math.random().toString(36).slice(2, 7).toUpperCase();
+                var ticketNumber = 'LVF-' + dateStamp + '-' + randomPart;
+                var formData = new FormData(form);
+                var message = 'Halo Lily Valley Flossom, saya ingin menyampaikan komplain / meminta bantuan layanan pelanggan.\n\n' +
+                    'Nomor Tiket: ' + ticketNumber + '\n' +
+                    'Nama: ' + String(formData.get('name')).trim() + '\n' +
+                    'Nomor WhatsApp: ' + String(formData.get('phone')).trim() + '\n' +
+                    'Topik: ' + formData.get('topic') + '\n' +
+                    'Produk terkait: ' + products.join(', ') + '\n' +
+                    'Bagian yang dikeluhkan: ' + issueAreas.join(', ') + '\n' +
+                    'Detail komplain: ' + String(formData.get('details')).trim() + '\n' +
+                    'Bantuan yang diharapkan: ' + (String(formData.get('resolution') || '').trim() || 'Mohon saran dari tim') + '\n\n' +
+                    'Saya mengetahui bahwa respon layanan pelanggan maksimal 1x24 jam. Terima kasih.';
 
-            card.appendChild(thumbnail);
-            card.appendChild(stars);
-            card.appendChild(reviewText);
-            card.appendChild(reviewer);
-            document.getElementById('daftarUlasan').prepend(card);
-            e.target.reset();
-            status.textContent = 'Ulasan berhasil ditambahkan.';
-        }
+                var whatsappUrl = 'https://wa.me/' + storeWhatsApp + '?text=' + encodeURIComponent(message);
+                var whatsappWindow = window.open(whatsappUrl, '_blank');
+                if (!whatsappWindow) {
+                    status.textContent = 'Nomor tiket ' + ticketNumber + ' dibuat, tetapi WhatsApp tidak dapat dibuka. Izinkan pop-up lalu kirim ulang formulir.';
+                    status.classList.add('is-error');
+                    return;
+                }
+                whatsappWindow.opener = null;
+                status.textContent = 'Nomor tiket ' + ticketNumber + ' dibuat. Pesan komplain telah disiapkan di WhatsApp.';
+            });
+        })();
     </script>
     <script src="nav-menu.js"></script>
 </body>
