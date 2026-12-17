@@ -62,14 +62,17 @@
         .service-form-box { max-width: 760px; }
         .response-badge { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 1.25rem; padding: 0.45rem 0.85rem; border: 1px solid #C9DCCF; border-radius: 50px; background: #EAF3EC; color: var(--sage-dark); font-size: 0.82rem; font-weight: 700; }
         .form-help { margin: -0.65rem 0 1rem; color: var(--text-muted); font-size: 0.8rem; }
-        .product-picker { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start; }
-        .product-picker .form-control { margin-bottom: 0; }
-        .product-add { min-height: 48px; padding: 0.7rem 1rem; border: 1px solid #B9CDBF; border-radius: 12px; background: var(--sage-light); color: var(--sage-dark); font: inherit; font-weight: 700; cursor: pointer; }
-        .product-add:hover { background: #DCE9DF; }
+        .product-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 0.8rem; }
+        .product-option { display: flex; align-items: center; gap: 0.65rem; min-width: 0; padding: 0.55rem; border: 1px solid #D3E0D7; border-radius: 12px; background: var(--white); color: var(--sage-dark); font: inherit; font-size: 0.8rem; font-weight: 600; text-align: left; cursor: pointer; }
+        .product-option:hover, .product-option:focus-visible { border-color: var(--sage-main); background: #F1F6F2; }
+        .product-option img, .product-chip img { flex: 0 0 auto; width: 44px; height: 44px; object-fit: cover; border-radius: 8px; background: var(--sage-light); }
+        .product-option span { overflow-wrap: anywhere; }
         .product-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 1rem; }
-        .product-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.55rem 0.4rem 0.8rem; border: 1px solid #C9DCCF; border-radius: 50px; background: #F1F6F2; color: var(--sage-dark); font-size: 0.82rem; font-weight: 600; }
+        .product-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.4rem 0.3rem 0.3rem; border: 1px solid #C9DCCF; border-radius: 12px; background: #F1F6F2; color: var(--sage-dark); font-size: 0.78rem; font-weight: 600; }
+        .product-chip img { width: 36px; height: 36px; }
         .product-chip button { display: inline-grid; width: 1.35rem; height: 1.35rem; place-items: center; border: 0; border-radius: 50%; background: #DCE9DF; color: var(--sage-dark); font-size: 1rem; line-height: 1; cursor: pointer; }
         .product-chip button:hover { background: #C8DACD; }
+        .proof-preview { display: block; max-width: 100%; max-height: 280px; margin: 0 0 1rem; border: 1px solid #D3E0D7; border-radius: 12px; object-fit: contain; background: var(--white); }
         .complaint-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin: 0 0 1rem; }
         .complaint-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border: 1px solid #D3E0D7; border-radius: 12px; background: var(--white); color: var(--text-muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
         .complaint-option input { accent-color: var(--sage-main); }
@@ -84,8 +87,7 @@
         @media (max-width: 900px) { .contact-cards, .review-grid { grid-template-columns: 1fr; } }
         @media (max-width: 600px) {
             .review-form-box { padding: 1.4rem; }
-            .product-picker { grid-template-columns: 1fr; }
-            .product-add { width: 100%; }
+            .product-options { grid-template-columns: 1fr; }
             .complaint-options { grid-template-columns: 1fr; }
         }
     </style>
@@ -189,21 +191,16 @@
                     </select>
 
                     <label for="produkKomplain">Produk yang Terkait</label>
-                    <div class="product-picker">
-                        <select id="produkKomplain" class="form-control" aria-label="Pilih produk untuk ditambahkan">
-                            <option value="">Pilih produk</option>
-                            <option>Graduation Sun Bloom</option>
-                            <option>Classic Red Rose</option>
-                            <option>Sweet Lily Bouquet</option>
-                            <option>Rustic Basket Flower</option>
-                            <option>Pastel Bloom Garden</option>
-                            <option>Lily Valley Long Table</option>
-                            <option>Elegant Sage Standing</option>
-                            <option>Wedding / Opening Board</option>
-                            <option>Grand Opening Deluxe</option>
-                            <option>Produk / pesanan lainnya</option>
-                        </select>
-                        <button class="product-add" id="tambahProdukKomplain" type="button">+ Tambah Produk</button>
+                    <div class="product-options" id="pilihanProdukKomplain" role="group" aria-label="Pilih produk terkait">
+                        <button class="product-option" type="button" data-product="Graduation Sun Bloom" data-image="asset/buket-wisuda..jpg"><img src="asset/buket-wisuda..jpg" alt=""><span>Graduation Sun Bloom</span></button>
+                        <button class="product-option" type="button" data-product="Classic Red Rose" data-image="asset/mawar-merah..jpg"><img src="asset/mawar-merah..jpg" alt=""><span>Classic Red Rose</span></button>
+                        <button class="product-option" type="button" data-product="Sweet Lily Bouquet" data-image="asset/buket-lily.jpg.jpg"><img src="asset/buket-lily.jpg.jpg" alt=""><span>Sweet Lily Bouquet</span></button>
+                        <button class="product-option" type="button" data-product="Rustic Basket Flower" data-image="asset/floral-foam..jpg"><img src="asset/floral-foam..jpg" alt=""><span>Rustic Basket Flower</span></button>
+                        <button class="product-option" type="button" data-product="Pastel Bloom Garden" data-image="asset/vas-pastel.jpg"><img src="asset/vas-pastel.jpg" alt=""><span>Pastel Bloom Garden</span></button>
+                        <button class="product-option" type="button" data-product="Lily Valley Long Table" data-image="asset/meja-panjang.jpg"><img src="asset/meja-panjang.jpg" alt=""><span>Lily Valley Long Table</span></button>
+                        <button class="product-option" type="button" data-product="Elegant Sage Standing" data-image="asset/standing-sage.jpg"><img src="asset/standing-sage.jpg" alt=""><span>Elegant Sage Standing</span></button>
+                        <button class="product-option" type="button" data-product="Wedding / Opening Board" data-image="asset/papan-ucapan.jpg"><img src="asset/papan-ucapan.jpg" alt=""><span>Wedding / Opening Board</span></button>
+                        <button class="product-option" type="button" data-product="Grand Opening Deluxe" data-image="asset/standing-deluxe.jpg"><img src="asset/standing-deluxe.jpg" alt=""><span>Grand Opening Deluxe</span></button>
                     </div>
                     <div class="product-chips" id="produkTerpilih" aria-live="polite" aria-label="Produk terpilih"></div>
                     <p class="form-help">Pilih satu atau beberapa produk. Hapus pilihan menggunakan tombol × pada chip.</p>
@@ -217,6 +214,11 @@
 
                     <label for="detailKomplain">Ceritakan kendala Anda</label>
                     <textarea id="detailKomplain" name="details" class="form-control" rows="4" placeholder="Jelaskan masalah, waktu kejadian, dan informasi lain yang membantu kami menindaklanjuti..." required></textarea>
+
+                    <label for="fotoBuktiKomplain">Foto Bukti (opsional)</label>
+                    <input type="file" id="fotoBuktiKomplain" name="proofPhoto" class="form-control" accept="image/*">
+                    <p class="form-help">Foto akan ditampilkan sebagai pratinjau. Lampirkan kembali di chat WhatsApp agar tim dapat melihatnya.</p>
+                    <img id="pratinjauFotoBukti" class="proof-preview" alt="Pratinjau foto bukti komplain" hidden>
 
                     <label for="solusiKomplain">Bantuan yang diharapkan (opsional)</label>
                     <input type="text" id="solusiKomplain" name="resolution" class="form-control" placeholder="Contoh: konsultasi, penggantian, atau tindak lanjut">
@@ -257,41 +259,52 @@
         (function() {
             var storeWhatsApp = '6281804790277';
             var form = document.getElementById('formKomplain');
-            var productSelect = document.getElementById('produkKomplain');
             var selectedProducts = document.getElementById('produkTerpilih');
             var status = document.getElementById('statusKomplain');
+            var proofPhotoInput = document.getElementById('fotoBuktiKomplain');
+            var proofPhotoPreview = document.getElementById('pratinjauFotoBukti');
             var products = [];
+            var proofPhotoUrl = null;
 
             function renderProducts() {
                 selectedProducts.textContent = '';
                 products.forEach(function(product, index) {
                     var chip = document.createElement('span');
                     chip.className = 'product-chip';
-                    chip.appendChild(document.createTextNode(product));
+
+                    var thumbnail = document.createElement('img');
+                    thumbnail.src = product.image;
+                    thumbnail.alt = '';
+                    thumbnail.loading = 'lazy';
+                    chip.appendChild(thumbnail);
+                    chip.appendChild(document.createTextNode(product.name));
 
                     var removeButton = document.createElement('button');
                     removeButton.type = 'button';
                     removeButton.textContent = '×';
-                    removeButton.setAttribute('aria-label', 'Hapus ' + product);
+                    removeButton.setAttribute('aria-label', 'Hapus ' + product.name);
                     removeButton.dataset.productIndex = String(index);
                     chip.appendChild(removeButton);
                     selectedProducts.appendChild(chip);
                 });
             }
 
-            document.getElementById('tambahProdukKomplain').addEventListener('click', function() {
-                var product = productSelect.value;
-                if (!product) {
-                    status.textContent = 'Pilih produk yang ingin ditambahkan terlebih dahulu.';
-                    status.classList.add('is-error');
-                    productSelect.focus();
+            document.getElementById('pilihanProdukKomplain').addEventListener('click', function(event) {
+                if (!(event.target instanceof Element)) {
                     return;
                 }
-                if (products.indexOf(product) === -1) {
+                var productButton = event.target.closest('button[data-product][data-image]');
+                if (!productButton) {
+                    return;
+                }
+                var product = {
+                    name: productButton.dataset.product,
+                    image: productButton.dataset.image
+                };
+                if (!products.some(function(selected) { return selected.name === product.name; })) {
                     products.push(product);
                     renderProducts();
                 }
-                productSelect.value = '';
                 status.textContent = '';
                 status.classList.remove('is-error');
             });
@@ -308,6 +321,39 @@
                 renderProducts();
             });
 
+            proofPhotoInput.addEventListener('change', function() {
+                status.textContent = '';
+                status.classList.remove('is-error');
+                var file = proofPhotoInput.files && proofPhotoInput.files[0];
+
+                if (proofPhotoUrl) {
+                    URL.revokeObjectURL(proofPhotoUrl);
+                    proofPhotoUrl = null;
+                }
+                proofPhotoPreview.removeAttribute('src');
+                proofPhotoPreview.hidden = true;
+
+                if (!file) {
+                    return;
+                }
+                if (!file.type || !file.type.startsWith('image/')) {
+                    proofPhotoInput.value = '';
+                    status.textContent = 'Pilih file gambar yang valid untuk foto bukti.';
+                    status.classList.add('is-error');
+                    return;
+                }
+
+                try {
+                    proofPhotoUrl = URL.createObjectURL(file);
+                    proofPhotoPreview.src = proofPhotoUrl;
+                    proofPhotoPreview.hidden = false;
+                } catch (error) {
+                    proofPhotoInput.value = '';
+                    status.textContent = 'Pratinjau foto bukti tidak dapat dibuat. Silakan pilih gambar lain.';
+                    status.classList.add('is-error');
+                }
+            });
+
             form.addEventListener('submit', function(event) {
                 event.preventDefault();
                 status.textContent = '';
@@ -316,7 +362,7 @@
                 if (products.length === 0) {
                     status.textContent = 'Pilih minimal satu produk terkait komplain.';
                     status.classList.add('is-error');
-                    productSelect.focus();
+                    document.querySelector('.product-option').focus();
                     return;
                 }
 
@@ -343,9 +389,12 @@
                     'Nama: ' + String(formData.get('name')).trim() + '\n' +
                     'Nomor WhatsApp: ' + String(formData.get('phone')).trim() + '\n' +
                     'Topik: ' + formData.get('topic') + '\n' +
-                    'Produk terkait: ' + products.join(', ') + '\n' +
+                    'Produk terkait: ' + products.map(function(product) { return product.name; }).join(', ') + '\n' +
                     'Bagian yang dikeluhkan: ' + issueAreas.join(', ') + '\n' +
                     'Detail komplain: ' + String(formData.get('details')).trim() + '\n' +
+                    'Foto bukti: ' + (proofPhotoInput.files[0]
+                        ? proofPhotoInput.files[0].name + ' (silakan lampirkan foto ini di chat WhatsApp)'
+                        : 'Tidak dilampirkan') + '\n' +
                     'Bantuan yang diharapkan: ' + (String(formData.get('resolution') || '').trim() || 'Mohon saran dari tim') + '\n\n' +
                     'Saya mengetahui bahwa respon layanan pelanggan maksimal 1x24 jam. Terima kasih.';
 
