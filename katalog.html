@@ -513,9 +513,142 @@
         }
 
         .cart-items {
-            flex: 1;
-            overflow-y: auto;
+            flex: 0 0 auto;
             padding: 0.75rem 1.5rem 1.5rem;
+        }
+
+        .order-form {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .cart-scroll-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .order-items-label {
+            margin: 0 1.5rem;
+            color: var(--sage-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .order-fields {
+            display: grid;
+            gap: 0.85rem;
+            padding: 0 1.25rem 1.25rem;
+        }
+
+        .order-group {
+            display: grid;
+            min-width: 0;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 1px solid #DCE6DF;
+            border-radius: 12px;
+            background: var(--white);
+        }
+
+        .order-group legend {
+            padding: 0 0.35rem;
+            color: var(--sage-dark);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .order-field {
+            display: grid;
+            gap: 0.3rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .order-field input,
+        .order-field select,
+        .order-field textarea {
+            width: 100%;
+            border: 1px solid #D3E0D7;
+            border-radius: 8px;
+            padding: 0.7rem 0.75rem;
+            background: var(--white);
+            color: var(--text-dark);
+            font: 500 0.88rem 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .order-field textarea {
+            min-height: 5rem;
+            resize: vertical;
+        }
+
+        .order-field input:focus,
+        .order-field select:focus,
+        .order-field textarea:focus {
+            outline: 2px solid var(--sage-main);
+            outline-offset: 1px;
+        }
+
+        .order-addon-options {
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .order-addon-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .order-addon-option input {
+            flex: 0 0 auto;
+            margin-top: 0.2rem;
+            accent-color: var(--sage-main);
+        }
+
+        .order-help {
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 400;
+        }
+
+        .order-note {
+            margin: 0 1.25rem 1.25rem;
+            padding: 1rem;
+            border: 1px solid #D3E0D7;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #F4F7F5, #FFF9F7);
+        }
+
+        .order-note h3 {
+            margin-bottom: 0.5rem;
+            color: var(--sage-dark);
+            font-size: 1.35rem;
+        }
+
+        .order-note-text {
+            margin: 0 0 0.85rem;
+            color: var(--text-dark);
+            font: 400 0.78rem/1.6 'Plus Jakarta Sans', sans-serif;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .order-note-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .order-note-actions .btn {
+            flex: 1;
+            cursor: pointer;
         }
 
         .cart-empty {
@@ -590,6 +723,7 @@
         }
 
         .cart-panel-footer {
+            flex: 0 0 auto;
             padding: 1.25rem 1.5rem 1.5rem;
             background: var(--white);
             border-top: 1px solid var(--sage-light);
@@ -808,6 +942,9 @@
             .catalog-video-banner {
                 height: clamp(220px, 62vw, 320px);
             }
+            .order-note-actions {
+                flex-direction: column;
+            }
             .catalog-grid {
                 grid-template-columns: 1fr;
             }
@@ -816,6 +953,58 @@
             }
             .cta-banner {
                 padding: 1.75rem 1.25rem;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 18mm;
+            }
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            .cart-panel {
+                position: static;
+                width: auto;
+                height: auto;
+                overflow: visible;
+                transform: none;
+                visibility: visible !important;
+                box-shadow: none;
+                background: var(--white);
+            }
+
+            body.cart-open {
+                overflow: visible !important;
+            }
+
+            .order-form,
+            .cart-scroll-content {
+                display: block;
+                overflow: visible;
+                visibility: visible !important;
+            }
+
+            .order-note.is-visible,
+            .order-note.is-visible * {
+                visibility: visible !important;
+            }
+
+            .order-note.is-visible {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                margin: 0;
+                border: 0;
+                background: var(--white);
+                color: #000;
+            }
+
+            .order-note-actions {
+                display: none;
             }
         }
     </style>
@@ -862,11 +1051,102 @@
             <button type="button" class="cart-close" id="cart-close" aria-label="Tutup keranjang">×</button>
         </div>
         <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
-        <div class="cart-items" id="cart-items"></div>
-        <div class="cart-panel-footer">
-            <div class="cart-total-row"><span>Total</span><strong id="cart-total">Rp 0</strong></div>
-            <button type="button" class="btn btn-primary cart-checkout" id="cart-checkout" disabled>Checkout via WhatsApp</button>
-        </div>
+        <form class="order-form" id="order-form">
+            <div class="cart-scroll-content">
+                <p class="order-items-label">Paket / Item yang Dipilih</p>
+                <div class="cart-items" id="cart-items"></div>
+                <div class="order-fields">
+                    <fieldset class="order-group">
+                        <legend>1. Data Pemesan</legend>
+                        <label class="order-field" for="order-customer-name">
+                            Nama
+                            <input id="order-customer-name" name="customerName" type="text" autocomplete="name" required>
+                        </label>
+                        <label class="order-field" for="order-customer-phone">
+                            No. WA
+                            <input id="order-customer-phone" name="customerPhone" type="tel" autocomplete="tel" required>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="order-group">
+                        <legend>2. Detail Pesanan</legend>
+                        <label class="order-field" for="order-wrapping">
+                            Warna Wrapping / Pita
+                            <select id="order-wrapping" name="wrappingColor" required>
+                                <option value="Sage green">Sage green</option>
+                                <option value="Soft pink / pastel">Soft pink / pastel</option>
+                                <option value="Cream / ivory">Cream / ivory</option>
+                                <option value="Maroon">Maroon</option>
+                                <option value="Warna khusus (akan dikonfirmasi)">Warna khusus (akan dikonfirmasi)</option>
+                            </select>
+                        </label>
+                        <div class="order-field">
+                            Tambahan (Add-Ons)
+                            <div class="order-addon-options">
+                                <label class="order-addon-option">
+                                    <input type="checkbox" name="addons" value="Cokelat Ferrero / SilverQueen" data-price="35000">
+                                    <span>Cokelat Ferrero / SilverQueen (+Rp 35.000)</span>
+                                </label>
+                                <label class="order-addon-option">
+                                    <input type="checkbox" name="addons" value="Topper Wisuda / Balon Foil Mini" data-price="15000">
+                                    <span>Topper Wisuda / Balon Foil Mini (+Rp 15.000)</span>
+                                </label>
+                                <label class="order-addon-option">
+                                    <input type="checkbox" name="addons" value="Paper Bag Transparan Tebal" data-price="20000">
+                                    <span>Paper Bag Transparan Tebal (+Rp 20.000)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <p class="order-help">Estimasi belum termasuk ongkos kirim; admin akan mengonfirmasikannya.</p>
+                    </fieldset>
+
+                    <fieldset class="order-group">
+                        <legend>3. Jadwal &amp; Pengiriman</legend>
+                        <label class="order-field" for="order-schedule">
+                            Tanggal &amp; Jam
+                            <input id="order-schedule" name="schedule" type="datetime-local" required>
+                        </label>
+                        <label class="order-field" for="order-delivery-method">
+                            Metode
+                            <select id="order-delivery-method" name="deliveryMethod" required>
+                                <option value="Diantar Kurir Florist ke Alamat Tujuan">Diantar Kurir Florist ke Alamat Tujuan</option>
+                                <option value="Ambil di Toko Lily Valley Flossom">Ambil di Toko Lily Valley Flossom</option>
+                            </select>
+                        </label>
+                        <label class="order-field" for="order-recipient">
+                            Nama Penerima
+                            <input id="order-recipient" name="recipient" type="text" autocomplete="shipping name" required>
+                        </label>
+                        <label class="order-field" for="order-address">
+                            Alamat Tujuan
+                            <textarea id="order-address" name="address" autocomplete="shipping street-address" required></textarea>
+                            <span class="order-help" id="order-address-help">Wajib diisi untuk pengantaran; untuk ambil di toko, alamat tidak diperlukan.</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="order-group">
+                        <legend>4. Isi Kartu Ucapan / Pita</legend>
+                        <label class="order-field" for="order-card-message">
+                            Pesan (opsional)
+                            <textarea id="order-card-message" name="cardMessage" placeholder="Tuliskan ucapan yang ingin disertakan."></textarea>
+                        </label>
+                    </fieldset>
+                </div>
+
+                <section class="order-note" id="order-note" aria-labelledby="order-note-title" aria-live="polite" hidden>
+                    <h3 id="order-note-title">Nota Pesanan</h3>
+                    <pre class="order-note-text" id="order-note-content"></pre>
+                    <div class="order-note-actions">
+                        <button class="btn btn-outline" id="order-note-copy" type="button">Salin Nota</button>
+                        <button class="btn btn-primary" id="order-note-print" type="button">Cetak / Simpan Nota (PDF)</button>
+                    </div>
+                </section>
+            </div>
+            <div class="cart-panel-footer">
+                <div class="cart-total-row"><span>Estimasi Total</span><strong id="cart-total">Rp 0</strong></div>
+                <button type="submit" class="btn btn-primary cart-checkout" id="cart-checkout" disabled>Kirim Pesanan via WhatsApp</button>
+            </div>
+        </form>
     </aside>
 
     <!-- HEADER KATALOG & FILTER -->
@@ -1323,6 +1603,14 @@
             var cartTotal = document.getElementById('cart-total');
             var cartStatus = document.getElementById('cart-status');
             var checkoutButton = document.getElementById('cart-checkout');
+            var orderForm = document.getElementById('order-form');
+            var deliveryMethod = document.getElementById('order-delivery-method');
+            var deliveryAddress = document.getElementById('order-address');
+            var deliveryAddressHelp = document.getElementById('order-address-help');
+            var orderNote = document.getElementById('order-note');
+            var orderNoteContent = document.getElementById('order-note-content');
+            var copyNoteButton = document.getElementById('order-note-copy');
+            var printNoteButton = document.getElementById('order-note-print');
             var lastCartTrigger = null;
 
             function formatCurrency(amount) {
@@ -1393,6 +1681,50 @@
                 return button;
             }
 
+            function getSelectedAddons() {
+                var inputs = orderForm.querySelectorAll('input[name="addons"]:checked');
+                var addons = [];
+                for (var i = 0; i < inputs.length; i++) {
+                    var price = Number(inputs[i].dataset.price);
+                    if (!Number.isSafeInteger(price) || price < 0) {
+                        throw new Error('Harga add-on tidak valid.');
+                    }
+                    addons.push({ name: inputs[i].value, price: price });
+                }
+                return addons;
+            }
+
+            function calculateOrderTotal(cart, addons) {
+                var total = 0;
+                for (var i = 0; i < cart.length; i++) {
+                    total += cart[i].price * cart[i].quantity;
+                }
+                for (var j = 0; j < addons.length; j++) {
+                    total += addons[j].price;
+                }
+                if (!Number.isSafeInteger(total)) {
+                    throw new Error('Estimasi total pesanan terlalu besar untuk dihitung.');
+                }
+                return total;
+            }
+
+            function updateAddressRequirement() {
+                var isDelivery = deliveryMethod.value === 'Diantar Kurir Florist ke Alamat Tujuan';
+                deliveryAddress.required = isDelivery;
+                deliveryAddressHelp.textContent = isDelivery
+                    ? 'Wajib diisi untuk pengantaran.'
+                    : 'Opsional untuk ambil di toko.';
+            }
+
+            function clearOrderNote() {
+                if (orderNote.hidden) {
+                    return;
+                }
+                orderNote.hidden = true;
+                orderNote.classList.remove('is-visible');
+                orderNoteContent.textContent = '';
+            }
+
             function renderCart(cart) {
                 cartItems.textContent = '';
                 var itemCount = 0;
@@ -1447,7 +1779,12 @@
 
                 cartCount.textContent = String(itemCount);
                 cartCount.setAttribute('aria-label', itemCount + ' item');
-                cartTotal.textContent = formatCurrency(total);
+                try {
+                    cartTotal.textContent = formatCurrency(calculateOrderTotal(cart, getSelectedAddons()));
+                } catch (error) {
+                    cartTotal.textContent = formatCurrency(total);
+                    showCartStatus(error.message, true);
+                }
                 checkoutButton.disabled = cart.length === 0;
             }
 
@@ -1465,6 +1802,7 @@
                     return false;
                 }
 
+                clearOrderNote();
                 renderCart(updatedCart);
                 showCartStatus(successMessage || '', false);
                 return true;
@@ -1555,7 +1893,58 @@
                 }, successMessage);
             }
 
-            function checkoutCart() {
+            function formatSchedule(value) {
+                var date = new Date(value);
+                if (Number.isNaN(date.getTime())) {
+                    return value;
+                }
+                return new Intl.DateTimeFormat('id-ID', {
+                    dateStyle: 'long',
+                    timeStyle: 'short'
+                }).format(date);
+            }
+
+            function buildOrderNote(cart) {
+                var formData = new FormData(orderForm);
+                var addons = getSelectedAddons();
+                var itemLines = [];
+                for (var i = 0; i < cart.length; i++) {
+                    var item = cart[i];
+                    itemLines.push('- ' + item.name + ' x' + item.quantity + ' = ' +
+                        formatCurrency(item.price * item.quantity));
+                }
+
+                var addonLines = [];
+                for (var j = 0; j < addons.length; j++) {
+                    addonLines.push('- ' + addons[j].name + ' (' + formatCurrency(addons[j].price) + ')');
+                }
+
+                var address = String(formData.get('address') || '').trim();
+                if (!address && deliveryMethod.value === 'Ambil di Toko Lily Valley Flossom') {
+                    address = 'Ambil di toko Lily Valley Flossom';
+                }
+
+                return 'Halo Lily Valley Flossom, saya ingin memesan rangkaian bunga segar dengan detail berikut:\n\n' +
+                    '1. Data Pemesan\n' +
+                    '- Nama: ' + String(formData.get('customerName')).trim() + '\n' +
+                    '- No. WA: ' + String(formData.get('customerPhone')).trim() + '\n\n' +
+                    '2. Detail Pesanan\n' +
+                    '- Paket/Item:\n' + itemLines.join('\n') + '\n' +
+                    '- Warna Wrapping/Pita: ' + formData.get('wrappingColor') + '\n' +
+                    '- Tambahan (Add-Ons):\n' + (addonLines.length ? addonLines.join('\n') : '- Tidak ada') + '\n' +
+                    '- Estimasi Total: ' + formatCurrency(calculateOrderTotal(cart, addons)) + '\n\n' +
+                    '3. Jadwal & Pengiriman\n' +
+                    '- Tanggal & Jam: ' + formatSchedule(String(formData.get('schedule'))) + '\n' +
+                    '- Metode: ' + formData.get('deliveryMethod') + '\n' +
+                    '- Penerima: ' + String(formData.get('recipient')).trim() + '\n' +
+                    '- Alamat: ' + address + '\n\n' +
+                    '4. Isi Kartu Ucapan / Pita\n' +
+                    '- ' + (String(formData.get('cardMessage') || '').trim() || 'Tidak ada pesan khusus') + '\n\n' +
+                    'Mohon info ketersediaan dan detail pembayarannya ya Kak. Terima kasih!';
+            }
+
+            function checkoutCart(event) {
+                event.preventDefault();
                 var cart;
                 try {
                     cart = readCart();
@@ -1569,24 +1958,47 @@
                     return;
                 }
 
-                var total = 0;
-                var lines = [];
-                for (var i = 0; i < cart.length; i++) {
-                    var item = cart[i];
-                    var subtotal = item.price * item.quantity;
-                    total += subtotal;
-                    lines.push('- ' + item.name + ' x' + item.quantity + ' = ' + formatCurrency(subtotal));
+                var message;
+                try {
+                    message = buildOrderNote(cart);
+                } catch (error) {
+                    showCartStatus(error.message, true);
+                    return;
                 }
 
-                var message = 'Halo Lily Valley Flossom, saya ingin checkout paket berikut:\n\n' +
-                    lines.join('\n') + '\n\nTotal: ' + formatCurrency(total);
+                orderNoteContent.textContent = message;
+                orderNote.hidden = false;
+                orderNote.classList.add('is-visible');
+                orderNote.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
                 var whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
                 var checkoutWindow = window.open(whatsappUrl, '_blank');
                 if (!checkoutWindow) {
-                    showCartStatus('WhatsApp tidak dapat dibuka. Izinkan pop-up browser lalu coba checkout lagi.', true);
+                    showCartStatus('Nota berhasil dibuat, tetapi WhatsApp tidak dapat dibuka. Izinkan pop-up browser lalu kirim ulang pesanan.', true);
                     return;
                 }
                 checkoutWindow.opener = null;
+                showCartStatus('Nota pesanan dibuat. Silakan kirim pesan WhatsApp untuk menyampaikan pesanan ke toko.', false);
+            }
+
+            function fallbackCopyOrderNote() {
+                var copyField = document.createElement('textarea');
+                copyField.value = orderNoteContent.textContent;
+                copyField.setAttribute('readonly', '');
+                copyField.style.position = 'fixed';
+                copyField.style.opacity = '0';
+                document.body.appendChild(copyField);
+                copyField.select();
+
+                var copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (error) {
+                    copied = false;
+                }
+                copyField.remove();
+
+                showCartStatus(copied ? 'Nota berhasil disalin.' : 'Nota tidak dapat disalin. Silakan pilih dan salin teks nota secara manual.', !copied);
             }
 
             document.getElementById('cart-open').addEventListener('click', function() {
@@ -1594,7 +2006,34 @@
             });
             document.getElementById('cart-close').addEventListener('click', closeCart);
             cartOverlay.addEventListener('click', closeCart);
-            checkoutButton.addEventListener('click', checkoutCart);
+            orderForm.addEventListener('submit', checkoutCart);
+            orderForm.addEventListener('input', clearOrderNote);
+            orderForm.addEventListener('change', clearOrderNote);
+            deliveryMethod.addEventListener('change', updateAddressRequirement);
+            copyNoteButton.addEventListener('click', function() {
+                var noteText = orderNoteContent.textContent;
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(noteText).then(function() {
+                        showCartStatus('Nota berhasil disalin.', false);
+                    }).catch(fallbackCopyOrderNote);
+                    return;
+                }
+                fallbackCopyOrderNote();
+            });
+            printNoteButton.addEventListener('click', function() {
+                window.print();
+            });
+
+            var addonInputs = orderForm.querySelectorAll('input[name="addons"]');
+            for (var addonIndex = 0; addonIndex < addonInputs.length; addonIndex++) {
+                addonInputs[addonIndex].addEventListener('change', function() {
+                    try {
+                        renderCart(readCart());
+                    } catch (error) {
+                        showCartStatus(error.message, true);
+                    }
+                });
+            }
 
             document.addEventListener('click', function(event) {
                 if (!(event.target instanceof Element)) {
@@ -1619,6 +2058,8 @@
 
             window.addEventListener('storage', function(event) {
                 if (event.key === cartStorageKey || event.key === null) {
+                    clearOrderNote();
+                    updateAddressRequirement();
                     try {
                         renderCart(readCart());
                     } catch (error) {
