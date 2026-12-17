@@ -145,24 +145,6 @@
             object-fit: cover;
         }
 
-        .catalog-video-overlay {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            background: linear-gradient(115deg, rgba(45, 70, 56, 0.62), rgba(102, 126, 106, 0.3) 58%, rgba(205, 182, 180, 0.24));
-            text-align: center;
-        }
-
-        .catalog-video-overlay h2 {
-            color: var(--white);
-            font-size: clamp(2.2rem, 5vw, 4.5rem);
-            line-height: 1.1;
-            text-shadow: 0 2px 16px rgba(27, 44, 34, 0.45);
-        }
-
         .page-header {
             background: linear-gradient(135deg, var(--sage-light) 0%, #F4F7F5 100%);
             border-bottom: 1px solid #DCE6DF;
@@ -1035,13 +1017,10 @@
         </div>
     </header>
 
-    <section class="catalog-video-banner" aria-label="Katalog Paket Bunga">
+    <section class="catalog-video-banner" aria-label="Video katalog paket bunga">
         <video autoplay muted loop playsinline aria-hidden="true">
             <source src="asset/video-katalog.mp4" type="video/mp4">
         </video>
-        <div class="catalog-video-overlay">
-            <h2>Katalog Paket Bunga</h2>
-        </div>
     </section>
 
     <button type="button" class="cart-overlay" id="cart-overlay" aria-label="Tutup keranjang" aria-hidden="true" tabindex="-1"></button>
