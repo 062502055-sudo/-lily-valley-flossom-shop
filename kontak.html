@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kontak & Ulasan Pelanggan — Lily Valley Flossom</title>
+    <title>Kontak & Layanan Pelanggan — Lily Valley Flossom</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,13 +36,21 @@
         .page-header h1 { font-size: 3rem; color: var(--sage-dark); margin-bottom: 0.75rem; }
         .page-header p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
 
-        .container { max-width: 1140px; margin: 0 auto; padding: 3.5rem 1.5rem; }
-        .section-alt { background: var(--white); border-top: 1px solid var(--sage-light); border-bottom: 1px solid var(--sage-light); }
-
-        .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .info-card { background: var(--white); padding: 1.85rem; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid #EEF2EF; }
-        .info-card h3 { font-size: 1.55rem; color: var(--sage-dark); margin-bottom: 0.5rem; }
-        .info-card p { color: var(--text-muted); font-size: 0.92rem; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+        .contact-layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: start; gap: 1.75rem; }
+        .contact-sidebar { display: grid; gap: 1rem; }
+        .info-card { min-width: 0; background: var(--white); padding: 1.5rem; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid #EEF2EF; }
+        .info-card h3 { font-size: 1.5rem; color: var(--sage-dark); margin-bottom: 0.65rem; }
+        .info-card p { color: var(--text-muted); font-size: 0.9rem; }
+        .contact-detail { display: flex; align-items: flex-start; gap: 0.75rem; }
+        .contact-detail + .contact-detail { margin-top: 1rem; }
+        .contact-icon { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border-radius: 12px; background: var(--sage-light); }
+        .contact-detail strong { display: block; color: var(--sage-dark); font-size: 0.9rem; }
+        .contact-detail a { color: var(--sage-dark); font-size: 0.88rem; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+        .contact-detail a:hover { text-decoration: underline; }
+        .payment-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+        .pay-pill { padding: 0.35rem 0.65rem; border: 1px solid #DCE6DF; border-radius: 8px; background: var(--cream-bg); color: var(--sage-dark); font-size: 0.78rem; font-weight: 700; }
+        .guarantee-card { background: var(--sage-light); border-color: #C8D9CE; }
 
         .section-title { text-align: center; margin-bottom: 2.25rem; }
         .section-title span { color: var(--sage-main); font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; }
@@ -53,13 +61,12 @@
         .review-photo { display: block; width: 100%; height: 180px; object-fit: cover; background: var(--sage-light); border-radius: 12px; margin-bottom: 1rem; }
         .stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.5rem; }
 
-        .review-form-box { background: var(--cream-bg); padding: 2.25rem; border-radius: 22px; max-width: 720px; margin: 0 auto; border: 1px solid #DCE6DF; }
+        .review-form-box { min-width: 0; background: var(--white); padding: 1.75rem; border-radius: 22px; box-shadow: var(--shadow); border: 1px solid #DCE6DF; }
         label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--sage-dark); margin-bottom: 0.35rem; }
         .form-control { width: 100%; padding: 0.8rem 1rem; border: 1.5px solid #D3E0D7; border-radius: 12px; font-family: inherit; font-size: 0.92rem; margin-bottom: 1rem; background: var(--white); }
         .form-control:focus { outline: none; border-color: var(--sage-main); }
         .form-message { color: var(--sage-dark); font-size: 0.9rem; margin-top: 0.75rem; }
         .form-message.is-error { color: #A12C2C; }
-        .service-form-box { max-width: 760px; }
         .response-badge { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 1.25rem; padding: 0.45rem 0.85rem; border: 1px solid #C9DCCF; border-radius: 50px; background: #EAF3EC; color: var(--sage-dark); font-size: 0.82rem; font-weight: 700; }
         .form-help { margin: -0.65rem 0 1rem; color: var(--text-muted); font-size: 0.8rem; }
         .product-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 0.8rem; }
@@ -84,8 +91,12 @@
         .footer-links a { display: block; color: #DCE6DF; text-decoration: none; font-size: 0.9rem; margin-bottom: 0.35rem; }
         .footer-bottom { max-width: 1140px; margin: 1.5rem auto 0; text-align: center; font-size: 0.85rem; color: #A8BDB0; }
 
-        @media (max-width: 900px) { .contact-cards, .review-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) {
+            .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem; }
+            .review-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 600px) {
+            .contact-layout { grid-template-columns: 1fr; }
             .review-form-box { padding: 1.4rem; }
             .product-options { grid-template-columns: 1fr; }
             .complaint-options { grid-template-columns: 1fr; }
@@ -116,57 +127,62 @@
     </header>
 
     <section class="page-header">
-        <span>Hubungi Kami & Testimoni</span>
-        <h1>Kontak Workshop & Ulasan Pelanggan</h1>
-        <p>Temukan informasi lokasi workshop Lily Valley Flossom serta baca maupun tuliskan komentar ulasan pengalaman Anda di sini.</p>
+        <span>Kontak & Layanan Pelanggan</span>
+        <h1>Hubungi Lily Valley Flossom</h1>
+        <p>Informasi toko, pembayaran, dan bantuan pelanggan untuk rangkaian bunga segar Anda.</p>
     </section>
 
-    <!-- INFORMASI KONTAK WORKSHOP -->
+    <!-- KONTAK TOKO & FORMULIR KOMPLAIN -->
     <section class="container">
-        <div class="contact-cards">
-            <div class="info-card">
-                <h3>📍 Alamat Workshop</h3>
-                <p>Sukoharjo, Jawa Tengah.<br>Melayani pengantaran area Sukoharjo, Solo, Grogol, dan sekitarnya setiap hari.</p>
-            </div>
-            <div class="info-card">
-                <h3>📱 WhatsApp & Konsultasi</h3>
-                <p><strong>0818-0479-0277</strong><br>Fast response untuk konsultasi custom buket, cek stok bunga segar, dan konfirmasi pengiriman.</p>
-            </div>
-            <div class="info-card">
-                <h3>🕒 Jam Operasional</h3>
-                <p>Senin – Minggu: 08.00 – 20.00 WIB.<br>Order Same-Day diterima maksimal pukul 16.00 WIB.</p>
-            </div>
-        </div>
-    </section>
+        <div class="contact-layout">
+            <aside class="contact-sidebar" aria-label="Informasi kontak toko">
+                <section class="info-card">
+                    <h3>Kontak Resmi</h3>
+                    <div class="contact-detail">
+                        <span class="contact-icon" aria-hidden="true">📱</span>
+                        <div>
+                            <strong>WhatsApp &amp; Konsultasi</strong>
+                            <a href="https://wa.me/6281804790277" target="_blank" rel="noopener noreferrer">0818-0479-0277</a>
+                            <p>Fast response untuk cek stok bunga segar dan konsultasi rangkaian custom.</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <span class="contact-icon" aria-hidden="true">🕒</span>
+                        <div>
+                            <strong>Jam Operasional</strong>
+                            <p>Setiap hari, 08.00–20.00 WIB. Order same-day diterima maksimal pukul 16.00 WIB.</p>
+                        </div>
+                    </div>
+                </section>
 
-    <!-- KOMENTAR & ULASAN PELANGGAN -->
-    <section class="section-alt">
-        <div class="container">
-            <div class="section-title">
-                <span>Rating Pelanggan ★ 4.9 / 5.0</span>
-                <h2>Komentar & Ulasan Pelanggan</h2>
-            </div>
+                <section class="info-card">
+                    <h3>Alamat Workshop Sukoharjo</h3>
+                    <div class="contact-detail">
+                        <span class="contact-icon" aria-hidden="true">📍</span>
+                        <div>
+                            <strong>Waduk Mulur / Desa Badran</strong>
+                            <p>Kabupaten Sukoharjo, Jawa Tengah.</p>
+                            <a href="https://maps.google.com/?q=Area+Waduk+Mulur,+Desa+Badran,+Sukoharjo,+Jawa+Tengah" target="_blank" rel="noopener noreferrer">Buka lokasi di Google Maps →</a>
+                        </div>
+                    </div>
+                </section>
 
-            <div class="review-grid" id="daftarUlasan">
-                <div class="review-card">
-                    <img class="review-photo" src="asset/buket-wisuda..jpg" alt="Buket Graduation Sun Bloom untuk ulasan Nabila Putri">
-                    <div class="stars">★★★★★</div>
-                    <p style="font-size: 0.92rem; margin-bottom: 0.75rem;">"Pesan Graduation Sun Bloom untuk wisuda sahabat di UMS, bunganya segar banget dan wrapping sage-nya rapi pol! Sampai lokasi tepat waktu."</p>
-                    <strong style="color: var(--sage-dark); font-size: 0.88rem;">— Nabila Putri (Paket Hand Bouquet)</strong>
-                </div>
-                <div class="review-card">
-                    <img class="review-photo" src="asset/standing-sage.jpg" alt="Standing flower Elegant Sage untuk ulasan Dimas Pratama">
-                    <div class="stars">★★★★★</div>
-                    <p style="font-size: 0.92rem; margin-bottom: 0.75rem;">"Adminnya ramah, sebelum dikirim difotokan dulu rangkaian standing flower-nya. Bunga lily-nya harum dan mekar awet berhari-hari."</p>
-                    <strong style="color: var(--sage-dark); font-size: 0.88rem;">— Dimas Pratama (Elegant Sage Standing)</strong>
-                </div>
-                <div class="review-card">
-                    <img class="review-photo" src="asset/keranjang-rotan..jpg" alt="Rangkaian bunga Rustic Basket untuk ulasan Ibu Ratna Sari">
-                    <div class="stars">★★★★★</div>
-                    <p style="font-size: 0.92rem; margin-bottom: 0.75rem;">"Keranjang rotan Rustic Basket Flower-nya cantik banget buat menjenguk kerabat di rumah sakit. Sudah ada busa basahnya jadi praktis."</p>
-                    <strong style="color: var(--sage-dark); font-size: 0.88rem;">— Ibu Ratna Sari (Paket Table Flower)</strong>
-                </div>
-            </div>
+                <section class="info-card">
+                    <h3>Metode Pembayaran</h3>
+                    <p>Pembayaran dilakukan setelah konfirmasi ketersediaan pesanan oleh admin.</p>
+                    <div class="payment-badges">
+                        <span class="pay-pill">QRIS</span>
+                        <span class="pay-pill">Transfer Bank BRI</span>
+                        <span class="pay-pill">DANA / GoPay / ShopeePay</span>
+                        <span class="pay-pill">Tunai di Toko</span>
+                    </div>
+                </section>
+
+                <section class="info-card guarantee-card">
+                    <h3>Jaminan Florist</h3>
+                    <p>Rangkaian bunga difoto sebelum dikirim agar pelanggan dapat mengecek kondisi bunga dan tulisan kartu ucapan sebelum kurir berangkat.</p>
+                </section>
+            </aside>
 
             <div class="review-form-box">
                 <h3 style="font-size: 1.85rem; color: var(--sage-dark); margin-bottom: 0.4rem;">Formulir Komplain & Layanan Pelanggan</h3>
@@ -189,7 +205,7 @@
                         <option value="Lainnya">Lainnya</option>
                     </select>
 
-                    <label for="produkKomplain">Produk yang Terkait</label>
+                    <label>Produk yang Terkait</label>
                     <div class="product-options" id="pilihanProdukKomplain" role="group" aria-label="Pilih produk terkait">
                         <button class="product-option" type="button" data-product="Graduation Sun Bloom" data-image="asset/buket-wisuda..jpg"><img src="asset/buket-wisuda..jpg" alt=""><span>Graduation Sun Bloom</span></button>
                         <button class="product-option" type="button" data-product="Classic Red Rose" data-image="asset/mawar-merah..jpg"><img src="asset/mawar-merah..jpg" alt=""><span>Classic Red Rose</span></button>
