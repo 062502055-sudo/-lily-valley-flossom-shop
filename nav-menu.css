@@ -2,6 +2,17 @@
     position: relative;
 }
 
+nav > ul {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+nav > ul > li,
+nav > ul > li > a,
+nav > ul > li > button {
+    white-space: nowrap;
+}
+
 .nav-more-toggle {
     display: inline-flex;
     align-items: center;
@@ -98,4 +109,77 @@ nav .cart-count {
     color: var(--sage-dark);
     font-size: 0.75rem;
     font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .nav-container {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    .nav-container nav {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+    }
+
+    .nav-container nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav > ul {
+        width: max-content;
+        min-width: 100%;
+        justify-content: flex-start;
+        gap: 0.25rem;
+    }
+
+    nav > ul > li > a {
+        padding: 0.35rem 0.2rem;
+        font-size: 0.78rem;
+    }
+
+    nav .cart-toggle {
+        gap: 0.2rem;
+        padding: 0.35rem 0.4rem;
+        font-size: 0.78rem;
+    }
+
+    .nav-more-toggle {
+        min-width: 1.8rem;
+        padding: 0.3rem;
+    }
+}
+
+@media (max-width: 360px) {
+    nav > ul > li > a {
+        font-size: 0.72rem;
+    }
+
+    nav .cart-toggle {
+        font-size: 0.72rem;
+    }
+}
+
+.nav-more-menu.is-detached {
+    position: fixed;
+    z-index: 1010;
+}
+
+.nav-more-menu li {
+    width: 100%;
+}
+
+.nav-more-menu a {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .nav-more-menu.is-detached {
+        top: var(--nav-menu-top);
+        right: var(--nav-menu-right);
+    }
 }
