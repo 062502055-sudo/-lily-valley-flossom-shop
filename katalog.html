@@ -132,9 +132,9 @@
         /* PAGE BANNER */
         .catalog-video-banner {
             position: relative;
-            height: clamp(240px, 38vw, 440px);
+            height: min(62vh, 520px);
             overflow: hidden;
-            background: linear-gradient(135deg, #DCE8DF, #F3E9E8);
+            background: #3D5245;
         }
 
         .catalog-video-banner video {
@@ -145,16 +145,26 @@
             object-fit: cover;
         }
 
+        .catalog-hero-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1.25rem, 4vw, 3rem);
+            background: linear-gradient(110deg, rgba(32, 49, 39, 0.76), rgba(54, 77, 62, 0.54) 55%, rgba(63, 73, 62, 0.32));
+            text-align: center;
+        }
+
         .page-header {
-            background: linear-gradient(135deg, var(--sage-light) 0%, #F4F7F5 100%);
-            border-bottom: 1px solid #DCE6DF;
-            padding: 3.5rem 1.5rem 2.75rem;
+            width: min(100%, 900px);
+            padding: 1.5rem;
             text-align: center;
         }
 
         .page-header span {
             display: inline-block;
-            background: var(--white);
+            background: rgba(255, 255, 255, 0.92);
             color: var(--sage-dark);
             padding: 0.35rem 1rem;
             border-radius: 50px;
@@ -167,17 +177,19 @@
         }
 
         .page-header h1 {
-            font-size: 3rem;
-            color: var(--sage-dark);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: var(--white);
             line-height: 1.15;
             margin-bottom: 0.85rem;
+            text-shadow: 0 2px 16px rgba(20, 32, 25, 0.55);
         }
 
         .page-header p {
-            color: var(--text-muted);
+            color: rgba(255, 255, 255, 0.94);
             max-width: 640px;
             margin: 0 auto 1.75rem;
             font-size: 1rem;
+            text-shadow: 0 1px 8px rgba(20, 32, 25, 0.5);
         }
 
         /* FILTER TABS */
@@ -916,14 +928,11 @@
                 grid-template-columns: 1fr;
             }
             .page-header h1 {
-                font-size: 2.4rem;
+                font-size: clamp(2rem, 8vw, 2.7rem);
             }
         }
 
         @media (max-width: 600px) {
-            .catalog-video-banner {
-                height: clamp(220px, 62vw, 320px);
-            }
             .order-note-actions {
                 flex-direction: column;
             }
@@ -1017,10 +1026,25 @@
         </div>
     </header>
 
-    <section class="catalog-video-banner" aria-label="Video katalog paket bunga">
+    <section class="catalog-video-banner" aria-label="Katalog paket bunga">
         <video autoplay muted loop playsinline aria-hidden="true">
-            <source src="asset/video-katalog.mp4" type="video/mp4">
+            <source src="asset/Video-beranda.mp4" type="video/mp4">
         </video>
+        <div class="catalog-hero-overlay">
+            <!-- HEADER KATALOG & FILTER -->
+            <div class="page-header">
+                <span>Katalog Resmi Lily Valley Flossom</span>
+                <h1>Pilihan Paket Bunga Segar</h1>
+                <p>Seluruh rangkaian menggunakan bunga segar pilihan hari itu juga. Harga transparan tanpa biaya tersembunyi, lengkap dengan kartu ucapan dan pengemasan standar florist.</p>
+
+                <div class="filter-bar">
+                    <button type="button" class="filter-btn active" onclick="filterKategori('semua', this)">Semua Paket (9)</button>
+                    <button type="button" class="filter-btn" onclick="filterKategori('bouquet', this)">Hand Bouquet</button>
+                    <button type="button" class="filter-btn" onclick="filterKategori('table', this)">Table Flower & Vas</button>
+                    <button type="button" class="filter-btn" onclick="filterKategori('standing', this)">Standing & Papan Ucapan</button>
+                </div>
+            </div>
+        </div>
     </section>
 
     <button type="button" class="cart-overlay" id="cart-overlay" aria-label="Tutup keranjang" aria-hidden="true" tabindex="-1"></button>
@@ -1127,20 +1151,6 @@
             </div>
         </form>
     </aside>
-
-    <!-- HEADER KATALOG & FILTER -->
-    <section class="page-header">
-        <span>Katalog Resmi Lily Valley Flossom</span>
-        <h1>Pilihan Paket Bunga Segar</h1>
-        <p>Seluruh rangkaian menggunakan bunga segar pilihan hari itu juga. Harga transparan tanpa biaya tersembunyi, lengkap dengan kartu ucapan dan pengemasan standar florist.</p>
-
-        <div class="filter-bar">
-            <button type="button" class="filter-btn active" onclick="filterKategori('semua', this)">Semua Paket (9)</button>
-            <button type="button" class="filter-btn" onclick="filterKategori('bouquet', this)">Hand Bouquet</button>
-            <button type="button" class="filter-btn" onclick="filterKategori('table', this)">Table Flower & Vas</button>
-            <button type="button" class="filter-btn" onclick="filterKategori('standing', this)">Standing & Papan Ucapan</button>
-        </div>
-    </section>
 
     <!-- DAFTAR PAKET PRODUK -->
     <section class="container">
